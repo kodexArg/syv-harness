@@ -1,0 +1,38 @@
+/* Subordinación y Valor — Diseño Verde · EFFECTS
+   Radius, hairline borders, the single off-center phosphor glow, motion.
+   NO elevation shadows anywhere — depth is one radial glow + hairlines + radius. */
+
+:root {
+  /* radius — squared controls, minimal rounding proportional to element size */
+  --syv-radius-sm:   4px;  /* chips / badges / small controls */
+  --syv-radius-md:   6px;  /* buttons / inputs / switch */
+  --syv-radius-lg:   12px; /* cards / large surfaces */
+  --syv-radius-pill: 999px; /* reserved — dots / avatars only */
+
+  /* borders (no elevation shadows) */
+  --syv-hairline: 1.5px solid var(--syv-ink-600);
+
+  /* the single off-center phosphor-green radial glow — a layer, not a shadow.
+     One per surface, behind the void. Mobile base. */
+  /* the single off-center NEON-green glow spot — the night's one exception of light.
+     A layer, not a shadow. One per surface, behind the void. Mobile base. */
+  --syv-glow: radial-gradient(60% 40% at 78% 12%,
+      rgba(52,232,103,0.17) 0%, rgba(52,232,103,0.05) 38%, transparent 70%); /* @kind shadow */
+  /* tighter, brighter desktop variant */
+  --syv-glow-desktop: radial-gradient(52% 40% at 82% 8%,
+      rgba(52,232,103,0.22) 0%, rgba(52,232,103,0.06) 42%, transparent 72%); /* @kind shadow */
+
+  /* card surface gradient (subtle warm-black fade, never a flat fill) */
+  --syv-card-surface: linear-gradient(155deg,
+      var(--syv-ink-850) 0%, var(--syv-ink-900) 55%, var(--syv-ink-1000) 100%);
+
+  /* military surface gradient — the moss green-greys from the reference */
+  --syv-card-military: linear-gradient(155deg,
+      var(--syv-moss-700) 0%, var(--syv-moss-900) 100%);
+
+  /* motion — slow overshoot settle, fades not bounces */
+  --syv-dur-slow:    760ms; /* @kind other */
+  --syv-dur-medium:  320ms; /* @kind other */
+  --syv-dur-fast:    160ms; /* @kind other */
+  --syv-ease-settle: cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+}

@@ -1,0 +1,26 @@
+<!-- @dsCard group="Spacing" viewport="700x230" name="Glow & card surface" subtitle="the single off-center phosphor halo + the gradient card" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--syv-ink-1000); padding: 0; }
+  .stage { position: relative; padding: 26px; min-height: 178px; box-sizing: border-box; }
+  .stage::before { content:""; position:absolute; inset:0; background: var(--syv-glow); pointer-events:none; }
+  .card { position: relative; background: var(--syv-card-surface); border: var(--syv-hairline); border-radius: var(--syv-radius-lg); padding: 22px 20px; max-width: 360px; }
+  .kicker { font-family: var(--syv-font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--syv-green-500); margin: 0 0 10px; }
+  h3 { font-family: var(--syv-font-sans); font-weight: 500; font-size: 19px; color: var(--syv-cream-100); margin: 0 0 6px; text-transform: lowercase; }
+  p { font-family: var(--syv-font-sans); font-size: 15px; line-height: 1.5; color: var(--syv-warm-200); margin: 0; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card">
+      <p class="kicker">expediente</p>
+      <h3>cirujanos del alma</h3>
+      <p>depth is one off-center radial glow + a hairline + the radius. never an elevation shadow.</p>
+    </div>
+  </div>
+</body>
+</html>

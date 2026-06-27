@@ -1,0 +1,20 @@
+/* Subordinación y Valor — Diseño Verde · SPACING
+   4px base scale (logical px) + mobile-first breakpoints. */
+
+:root {
+  --syv-space-xs:  4px;
+  --syv-space-sm:  8px;
+  --syv-space-md:  12px;
+  --syv-space-lg:  16px;
+  --syv-space-xl:  20px;
+  --syv-space-2xl: 24px;
+  --syv-space-3xl: 28px;
+  --syv-space-4xl: 32px;
+  --syv-space-5xl: 48px;
+  --syv-space-6xl: 56px;
+  --syv-space-7xl: 64px;
+
+  /* mobile-first reference widths */
+  --syv-bp-tablet:  768px;
+  --syv-bp-desktop: 1024px;
+}

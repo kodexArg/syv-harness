@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subordinación y Valor — tres estándares</title>
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #17171a; font-family: var(--syv-font-sans); }
+  .wrap { padding: 40px 32px 64px; }
+  .page-head { max-width: 1240px; margin: 0 auto 30px; }
+  .page-head h1 { font-family: var(--syv-font-mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #8a8a90; margin: 0; }
+  .grid { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; }
+  .col { width: 372px; }
+  .col-head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 12px 4px; }
+  .col-head .name { font-family: var(--syv-font-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #cfcfd4; }
+  .col-head .tag { font-family: var(--syv-font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #76767d; }
+
+  /* the device screen */
+  .screen {
+    position: relative; overflow: hidden; border-radius: 22px;
+    background: var(--syv-ink-1000); border: 1px solid #2c2c30;
+    min-height: 768px; padding: 26px 22px 28px;
+  }
+  .screen__glow { position: absolute; inset: 0; pointer-events: none; background: var(--syv-glow); }
+  .screen__in { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; min-height: 712px; }
+
+  /* THEME: Clerical (blanca) */
+  [data-theme="clerical"] {
+    --syv-green-300:#E8E2D6; --syv-green-400:#FFFFFF; --syv-green-500:#EDE6D8;
+    --syv-green-600:#CFC2AB; --syv-green-deep:#8FB8D6;
+    --syv-glow: radial-gradient(62% 42% at 78% 10%, rgba(243,238,228,.13) 0%, rgba(243,238,228,.04) 40%, transparent 72%);
+  }
+  /* THEME: Militar (verde) — system defaults, no overrides */
+  /* THEME: Argentina (mixto — naranjas, neones, celeste) */
+  [data-theme="argentina"] {
+    --syv-green-300:#EFC074; --syv-green-400:#EAB24F; --syv-green-500:#E0A23C;
+    --syv-green-600:#B97F28; --syv-green-deep:#34E867;
+    --syv-glow:
+      radial-gradient(58% 40% at 82% 8%, rgba(52,232,103,.16) 0%, transparent 64%),
+      radial-gradient(70% 50% at 18% 96%, rgba(224,162,60,.12) 0%, transparent 70%);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="page-head"><h1>tres estándares · una sola base</h1></div>
+  <div class="grid" id="root"></div>
+</div>
+
+<script type="text/babel">
+  const NS = window.SubordinaciNYValorDiseOVerde_ce3823;
+  const { Logo, Kicker, Chip, Card, Input, Button, Switch } = NS;
+
+  const H1 = ({ children }) => (
+    <h2 style={{
+      fontFamily: 'var(--syv-font-sans)', fontWeight: 800, fontSize: 30, lineHeight: 1.05,
+      letterSpacing: '-.02em', textTransform: 'lowercase', color: 'var(--syv-cream-100)', margin: 0,
+    }}>{children}</h2>
+  );
+  const Body = ({ children }) => (
+    <p style={{ fontFamily: 'var(--syv-font-sans)', fontSize: 15, lineHeight: 1.55, color: 'var(--syv-warm-200)', margin: 0 }}>{children}</p>
+  );
+
+  function Screen({ theme }) {
+    const [clandestino, setClandestino] = React.useState(theme.id === 'militar');
+    return (
+      <div className="screen" data-theme={theme.id === 'militar' ? undefined : theme.id}>
+        <div className="screen__glow" />
+        <div className="screen__in">
+          <Logo variant={theme.logo} sub={theme.sub} size="sm" />
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 4 }}>
+            <Kicker num="2178">{theme.kicker}</Kicker>
+            <H1>{theme.title}</H1>
+            <Body>{theme.body}</Body>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {theme.chips.map(([tone, label, dot], i) => (
+              <Chip key={i} tone={tone} dot={!!dot}>{label}</Chip>
+            ))}
+          </div>
+
+          <Card variant={theme.card} glow={theme.id === 'argentina'}>
+            <Kicker>credo del día</Kicker>
+            <p style={{ fontFamily: 'var(--syv-font-sans)', fontSize: 16, lineHeight: 1.5, color: 'var(--syv-cream-100)', margin: '10px 0 0', fontWeight: 500 }}>
+              {theme.verse}
+            </p>
+          </Card>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 'auto' }}>
+            <Input label="clave litúrgica" placeholder="••• • ••••" />
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <Button variant="primary" mono={theme.id === 'argentina'}>entrar</Button>
+              <Button variant="secondary">leer anatema</Button>
+              <Button variant="ghost">salir</Button>
+            </div>
+            <Switch checked={clandestino} onChange={e => setClandestino(e.target.checked)}>modo clandestino</Switch>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const THEMES = [
+    {
+      id: 'clerical', name: 'Clerical', tag: '(blanca)', logo: 'clerical',
+      sub: 'orden clerical · alba',
+      kicker: 'la iglesia primero',
+      title: 'dios sobre la máquina',
+      body: 'el alba litúrgica. blanco, austero, sin neón. la fe antes que la espada.',
+      verse: '“dios primero. la espada después.”',
+      card: 'default',
+      chips: [['celeste', 'confederación'], ['ok', 'en gracia', true], ['neutral', 'sacramento']],
+    },
+    {
+      id: 'militar', name: 'Militar', tag: '(verde)', logo: 'militar',
+      sub: 'diseño verde · clandestino',
+      kicker: 'la espada después',
+      title: 'verde militar, fósforo en la noche',
+      body: 'olive-drab mate, hairlines, un solo neón de fondo. el estándar de la armada.',
+      verse: '“la herejía nunca duerme.”',
+      card: 'alt',
+      chips: [['ok', 'operativo', true], ['stop', 'proscrito'], ['celeste', 'confederación']],
+    },
+    {
+      id: 'argentina', name: 'Argentina', tag: '(mixto)', logo: 'clerical',
+      sub: 'estándar federal · 2178',
+      kicker: 'subordinación y valor',
+      title: 'el estándar federal, abarcativo',
+      body: 'logo clerical, paleta ancha: naranjas, neones, celeste. el más inclusivo de los tres.',
+      verse: '“una nación de pie. magullada, pero de pie.”',
+      card: 'emphasis',
+      chips: [['work', 'incandescente'], ['celeste', 'celeste y blanco'], ['solid', 'neón'], ['bad', 'herejía']],
+    },
+  ];
+
+  function App() {
+    return (
+      <React.Fragment>
+        {THEMES.map(t => (
+          <div className="col" key={t.id}>
+            <div className="col-head"><span className="name">{t.name}</span><span className="tag">{t.tag}</span></div>
+            <Screen theme={t} />
+          </div>
+        ))}
+      </React.Fragment>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

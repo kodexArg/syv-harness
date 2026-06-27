@@ -1,0 +1,27 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Radius & hairline" subtitle="squared controls — minimal rounding proportional to size: sm 4 · md 6 · lg 12" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--syv-ink-900); padding: 24px; }
+  .row { display: flex; gap: 18px; align-items: center; }
+  .box { background: var(--syv-ink-850); border: var(--syv-hairline); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+  .box.sm { width: 64px; height: 56px; border-radius: var(--syv-radius-sm); }
+  .box.md { width: 96px; height: 80px; border-radius: var(--syv-radius-md); }
+  .box.lg { width: 128px; height: 104px; border-radius: var(--syv-radius-lg); }
+  .pill { width: 110px; height: 40px; border-radius: 999px; background: var(--syv-ink-850); border: var(--syv-hairline); display:flex; align-items:center; justify-content:center; }
+  .lbl { font-family: var(--syv-font-mono); font-size: 10px; color: var(--syv-warm-200); }
+  .lbl.mut { color: var(--syv-ink-500); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="box sm"><span class="lbl">sm · 4</span></div>
+    <div class="box md"><span class="lbl">md · 6</span></div>
+    <div class="box lg"><span class="lbl">lg · 12</span></div>
+    <div class="pill"><span class="lbl mut">pill · dots only</span></div>
+  </div>
+</body>
+</html>

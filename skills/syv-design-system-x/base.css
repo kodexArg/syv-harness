@@ -1,0 +1,87 @@
+/* Subordinación y Valor — Diseño Verde · BASE
+   Element-level defaults mirroring the real product (syv-astro/global.css), recolored
+   to the phosphor-green accent. Optional for consumers but gives the SyV look for free:
+   warm near-black body, lowercase 800 headings, mono kicker, phosphor links. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--syv-ink-1000);
+  color: var(--syv-cream-100);
+  font-family: var(--syv-font-sans);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  font-size: 17px;
+  overflow-x: hidden;
+}
+
+/* the single fixed phosphor glow, painted behind everything */
+.syv-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--syv-glow);
+}
+
+/* headings — lowercase, 800, tight, hyphenating */
+h1, h2, h3 {
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin: 0 0 .5em;
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  color: var(--syv-cream-100);
+}
+h1 { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+h2 { font-size: clamp(1.6rem, 7.5vw, 2.1rem); }
+h3 { font-size: 1.2rem; font-weight: 500; }
+
+p { color: var(--syv-warm-200); margin: 0 0 1.1em; }
+strong { color: var(--syv-cream-100); font-weight: 800; }
+a {
+  color: var(--syv-green-500);
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(123,138,78,.4);
+}
+
+/* kicker — the ONLY uppercase. mono, wide tracking, phosphor */
+.syv-kicker {
+  font-family: var(--syv-font-mono);
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--syv-green-500);
+  margin: 0 0 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.syv-kicker .num { color: var(--syv-warm-200); }
+
+/* code / terminal */
+pre, code { font-family: var(--syv-font-mono); font-size: .94rem; }
+code { color: var(--syv-green-400); }
+pre {
+  background: var(--syv-ink-1000);
+  border: var(--syv-hairline);
+  border-radius: var(--syv-radius-md);
+  padding: 16px;
+  overflow-x: auto;
+  line-height: 1.6;
+  color: var(--syv-cream-100);
+}
+pre code { color: inherit; }
+
+@media (min-width: 768px) {
+  body { font-size: 18px; }
+}
+@media (min-width: 1024px) {
+  body { font-size: 19px; }
+  .syv-glow { background: var(--syv-glow-desktop); }
+}

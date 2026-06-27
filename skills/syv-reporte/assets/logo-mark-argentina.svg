@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Subordinación y Valor — Argentina">
+  
+  <g stroke="#8FB8D6" stroke-width="7" stroke-linecap="butt">
+    <line x1="48" y1="11" x2="48" y2="41"></line>
+    <line x1="34" y1="23" x2="62" y2="23"></line>
+  </g>
+  <polyline points="28,51 48,65 68,51" stroke="#EEE8DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline>
+  <polyline points="28,63 48,77 68,63" stroke="#8FB8D6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline>
+</svg>

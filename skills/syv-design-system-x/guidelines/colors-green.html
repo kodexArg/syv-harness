@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" viewport="700x175" name="Green — matte military" subtitle="olive-drab UI accent (1978) — neon is the background-only exception" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--syv-ink-900); padding: 20px; }
+  .row { display: flex; gap: 12px; }
+  .sw { flex: 1; }
+  .chip { height: 64px; border-radius: 12px; border: var(--syv-hairline); position: relative; }
+  .tag { position:absolute; top:6px; left:8px; font-family: var(--syv-font-mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:#0C0B09; }
+  .tag.lite { color:#0C0B09; }
+  .name { font-family: var(--syv-font-mono); font-size: 11px; color: var(--syv-cream-100); margin-top: 8px; }
+  .hex { font-family: var(--syv-font-mono); font-size: 11px; color: var(--syv-ink-500); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#B4BE8E"></div><div class="name">green-300</div><div class="hex">#B4BE8E</div></div>
+    <div class="sw"><div class="chip" style="background:#97A267"></div><div class="name">green-400</div><div class="hex">#97A267</div></div>
+    <div class="sw"><div class="chip" style="background:#7B8A4E"><span class="tag">lead</span></div><div class="name">green-500</div><div class="hex">#7B8A4E</div></div>
+    <div class="sw"><div class="chip" style="background:#5E6B3A"><span class="tag">press</span></div><div class="name">green-600</div><div class="hex">#5E6B3A</div></div>
+    <div class="sw"><div class="chip" style="background:#34E867"><span class="tag lite">glow only</span></div><div class="name">green-neon</div><div class="hex">#34E867</div></div>
+  </div>
+</body>
+</html>

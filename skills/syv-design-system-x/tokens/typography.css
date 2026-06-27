@@ -1,0 +1,33 @@
+/* Subordinación y Valor — Diseño Verde · TYPOGRAPHY
+   Nunito (400/500 body, 800 display) + DM Mono (code/terminal/kicker only).
+   Lowercase ALMOST everywhere — the ONLY uppercase is the kicker eyebrow.
+   Mobile-first base sizes (the px values are the phone base; scale up with vw). */
+
+:root {
+  --syv-font-sans: 'Nunito', system-ui, sans-serif;
+  --syv-font-mono: 'DM Mono', ui-monospace, monospace;
+  /* LOGO ONLY — the unrepeatable aesthetic exception. Military stencil; never use
+     this for headings, body, or UI. Only the brand wordmark. */
+  --syv-font-logo: 'Saira Stencil One', 'DM Mono', monospace;
+
+  --syv-weight-regular: 400;
+  --syv-weight-medium:  500;
+  --syv-weight-display: 800;
+
+  /* type scale (mobile-first base, logical px) */
+  --syv-size-display:  35px; /* h1 */
+  --syv-size-headline: 26px; /* h2 */
+  --syv-size-title:    19px; /* h3 / card title */
+  --syv-size-body:     17px;
+  --syv-size-mono:     16px; /* code / terminal */
+  --syv-size-kicker:   12px; /* UPPERCASE eyebrow */
+
+  --syv-lh-tight:  1.08; /* @kind other */
+  --syv-lh-title:  1.2; /* @kind other */
+  --syv-lh-body:   1.55; /* @kind other */
+  --syv-lh-mono:   1.6; /* @kind other */
+
+  --syv-ls-display: -0.02em;
+  --syv-ls-body:     0.01em;
+  --syv-ls-kicker:   0.18em;
+}

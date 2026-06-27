@@ -1,0 +1,6 @@
+/* Subordinación y Valor — Diseño Verde. Webfonts.
+   Nunito (body + display) + DM Mono (code / terminal / kicker).
+   Loaded from Google Fonts CDN — the @font-face rules live in the imported
+   stylesheet. To self-host, replace this @import with local @font-face rules
+   pointing at downloaded .woff2 files. */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Saira+Stencil+One&display=swap');

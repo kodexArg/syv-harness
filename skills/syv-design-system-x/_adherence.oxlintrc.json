@@ -1,0 +1,317 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/Button/**",
+              "components/core/Card/**",
+              "components/core/Chip/**",
+              "components/core/Input/**",
+              "components/core/Kicker/**",
+              "components/core/Logo/**",
+              "components/core/Switch/**",
+              "ui_kits/presentation/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Nunito|DM Mono|Saira Stencil One))/i]",
+        "message": "Font not provided by the design system. Available: Nunito, DM Mono, Saira Stencil One."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|color|mono|disabled|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, color, mono, disabled, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|ghost)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='color'] > Literal[value!=/^(?:olive|celeste|amber|teal|neon|white|bad)$/]",
+        "message": "<Button> color must be one of 'olive' | 'celeste' | 'amber' | 'teal' | 'neon' | 'white' | 'bad'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|glow|children|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: variant, glow, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|alt|emphasis)$/]",
+        "message": "<Card> variant must be one of 'default' | 'alt' | 'emphasis'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Chip'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|dot|children|key|ref|className|style|children)$/]",
+        "message": "<Chip> doesn't accept that prop. Declared props: tone, dot, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Chip'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|ok|work|stop|celeste|bad|solid)$/]",
+        "message": "<Chip> tone must be one of 'neutral' | 'ok' | 'work' | 'stop' | 'celeste' | 'bad' | 'solid'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|hint|invalid|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: label, hint, invalid."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Kicker'] > JSXAttribute > JSXIdentifier[name!=/^(?:num|children|key|ref|className|style|children)$/]",
+        "message": "<Kicker> doesn't accept that prop. Declared props: num, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|variant|sub|wordmark|key|ref|className|style|children)$/]",
+        "message": "<Logo> doesn't accept that prop. Declared props: size, variant, sub, wordmark."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Logo> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:militar|argentina|clerical)$/]",
+        "message": "<Logo> variant must be one of 'militar' | 'argentina' | 'clerical'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Switch'] > JSXAttribute > JSXIdentifier[name!=/^(?:checked|defaultChecked|onChange|disabled|children|key|ref|className|style|children)$/]",
+        "message": "<Switch> doesn't accept that prop. Declared props: checked, defaultChecked, onChange, disabled, children."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "Chip": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": []
+      },
+      "Kicker": {
+        "replaces": []
+      },
+      "Logo": {
+        "replaces": []
+      },
+      "Switch": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--syv-accent",
+      "--syv-accent-celeste",
+      "--syv-accent-emphasis",
+      "--syv-accent-hover",
+      "--syv-accent-press",
+      "--syv-amber-300",
+      "--syv-amber-500",
+      "--syv-bad",
+      "--syv-bp-desktop",
+      "--syv-bp-tablet",
+      "--syv-card-military",
+      "--syv-card-surface",
+      "--syv-celeste-300",
+      "--syv-celeste-500",
+      "--syv-cream-100",
+      "--syv-dur-fast",
+      "--syv-dur-medium",
+      "--syv-dur-slow",
+      "--syv-ease-settle",
+      "--syv-font-logo",
+      "--syv-font-mono",
+      "--syv-font-sans",
+      "--syv-glow",
+      "--syv-glow-desktop",
+      "--syv-good",
+      "--syv-green-300",
+      "--syv-green-400",
+      "--syv-green-500",
+      "--syv-green-600",
+      "--syv-green-deep",
+      "--syv-green-neon",
+      "--syv-hairline",
+      "--syv-ink-1000",
+      "--syv-ink-500",
+      "--syv-ink-600",
+      "--syv-ink-850",
+      "--syv-ink-900",
+      "--syv-lh-body",
+      "--syv-lh-mono",
+      "--syv-lh-tight",
+      "--syv-lh-title",
+      "--syv-ls-body",
+      "--syv-ls-display",
+      "--syv-ls-kicker",
+      "--syv-moss-500",
+      "--syv-moss-700",
+      "--syv-moss-900",
+      "--syv-radius-lg",
+      "--syv-radius-md",
+      "--syv-radius-pill",
+      "--syv-radius-sm",
+      "--syv-size-body",
+      "--syv-size-display",
+      "--syv-size-headline",
+      "--syv-size-kicker",
+      "--syv-size-mono",
+      "--syv-size-title",
+      "--syv-space-2xl",
+      "--syv-space-3xl",
+      "--syv-space-4xl",
+      "--syv-space-5xl",
+      "--syv-space-6xl",
+      "--syv-space-7xl",
+      "--syv-space-lg",
+      "--syv-space-md",
+      "--syv-space-sm",
+      "--syv-space-xl",
+      "--syv-space-xs",
+      "--syv-surface-band",
+      "--syv-surface-body",
+      "--syv-surface-card",
+      "--syv-surface-curtain",
+      "--syv-surface-military",
+      "--syv-teal-300",
+      "--syv-teal-500",
+      "--syv-text-muted",
+      "--syv-text-primary",
+      "--syv-text-secondary",
+      "--syv-warm-200",
+      "--syv-warn",
+      "--syv-weight-display",
+      "--syv-weight-medium",
+      "--syv-weight-regular",
+      "--syv-white"
+    ],
+    "tokenKinds": {
+      "--syv-ink-1000": "color",
+      "--syv-ink-900": "color",
+      "--syv-ink-850": "color",
+      "--syv-ink-600": "color",
+      "--syv-ink-500": "color",
+      "--syv-cream-100": "color",
+      "--syv-warm-200": "color",
+      "--syv-moss-900": "color",
+      "--syv-moss-700": "color",
+      "--syv-moss-500": "color",
+      "--syv-green-300": "color",
+      "--syv-green-400": "color",
+      "--syv-green-500": "color",
+      "--syv-green-600": "color",
+      "--syv-green-deep": "color",
+      "--syv-green-neon": "color",
+      "--syv-celeste-500": "color",
+      "--syv-celeste-300": "color",
+      "--syv-white": "color",
+      "--syv-amber-500": "color",
+      "--syv-amber-300": "color",
+      "--syv-teal-500": "color",
+      "--syv-teal-300": "color",
+      "--syv-good": "color",
+      "--syv-warn": "color",
+      "--syv-bad": "color",
+      "--syv-surface-curtain": "color",
+      "--syv-surface-body": "color",
+      "--syv-surface-card": "color",
+      "--syv-text-primary": "font",
+      "--syv-text-secondary": "font",
+      "--syv-text-muted": "font",
+      "--syv-accent": "color",
+      "--syv-accent-hover": "color",
+      "--syv-accent-press": "color",
+      "--syv-accent-emphasis": "color",
+      "--syv-accent-celeste": "color",
+      "--syv-surface-military": "color",
+      "--syv-surface-band": "color",
+      "--syv-font-sans": "font",
+      "--syv-font-mono": "font",
+      "--syv-font-logo": "font",
+      "--syv-weight-regular": "font",
+      "--syv-weight-medium": "font",
+      "--syv-weight-display": "font",
+      "--syv-size-display": "spacing",
+      "--syv-size-headline": "spacing",
+      "--syv-size-title": "spacing",
+      "--syv-size-body": "spacing",
+      "--syv-size-mono": "spacing",
+      "--syv-size-kicker": "spacing",
+      "--syv-lh-tight": "other",
+      "--syv-lh-title": "other",
+      "--syv-lh-body": "other",
+      "--syv-lh-mono": "other",
+      "--syv-ls-display": "spacing",
+      "--syv-ls-body": "spacing",
+      "--syv-ls-kicker": "spacing",
+      "--syv-space-xs": "spacing",
+      "--syv-space-sm": "spacing",
+      "--syv-space-md": "spacing",
+      "--syv-space-lg": "spacing",
+      "--syv-space-xl": "spacing",
+      "--syv-space-2xl": "spacing",
+      "--syv-space-3xl": "spacing",
+      "--syv-space-4xl": "spacing",
+      "--syv-space-5xl": "spacing",
+      "--syv-space-6xl": "spacing",
+      "--syv-space-7xl": "spacing",
+      "--syv-bp-tablet": "spacing",
+      "--syv-bp-desktop": "spacing",
+      "--syv-radius-sm": "radius",
+      "--syv-radius-md": "radius",
+      "--syv-radius-lg": "radius",
+      "--syv-radius-pill": "radius",
+      "--syv-hairline": "color",
+      "--syv-glow": "shadow",
+      "--syv-glow-desktop": "shadow",
+      "--syv-card-surface": "color",
+      "--syv-card-military": "color",
+      "--syv-dur-slow": "other",
+      "--syv-dur-medium": "other",
+      "--syv-dur-fast": "other",
+      "--syv-ease-settle": "other"
+    },
+    "fontFamilies": [
+      "DM Mono",
+      "Nunito",
+      "Saira Stencil One"
+    ]
+  }
+}
