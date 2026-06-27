@@ -1,10 +1,12 @@
-# SyV Harness — MANIFEST de consolidación (Etapa 1)
+# SyV Harness — MANIFEST de consolidación
 
-Origen de cada artefacto consolidado. Esta tabla es la fuente de verdad para la
-**Etapa 2** (quitar los skills/agentes de los proyectos donde estaban).
+Origen de cada artefacto consolidado en el harness.
 
-> Consolidación = **copia** desde los orígenes. Los originales **siguen en su
-> lugar** hasta la Etapa 2. Nada se movió ni borró todavía.
+> **Estado: migración completa.** Las Etapas 1–3 están ejecutadas y pusheadas.
+> Cada proyecto consume el harness vía submódulo `.agents/harness/` + symlinks en
+> `.claude/`; los originales fueron removidos de los proyectos y los repos están
+> tagueados `harness-migration`. Esta tabla queda como registro histórico de
+> dónde vino cada skill/agente. Pendiente solo la Etapa 4 (mejora continua).
 
 ## Skills (19) → `skills/<name>/`
 
@@ -32,7 +34,7 @@ Origen de cada artefacto consolidado. Esta tabla es la fuente de verdad para la
 
 **Nota:** `syv-design-system-agnostic-version` existe también en
 `SyV/syv-pj-api/vendor/syv-pj/` — pero eso es un **submódulo git** (`kodexArg/syv-pj`),
-NO una copia manual. NO se consolida desde ahí y NO se toca en Etapa 2.
+NO una copia manual. NO se consolidó desde ahí ni se tocó ese submódulo.
 
 ## Subagents (17) → `agents/<name>.md`
 
