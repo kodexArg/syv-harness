@@ -34,34 +34,25 @@ Origen de cada artefacto consolidado. Esta tabla es la fuente de verdad para la
 `SyV/syv-pj-api/vendor/syv-pj/` — pero eso es un **submódulo git** (`kodexArg/syv-pj`),
 NO una copia manual. NO se consolida desde ahí y NO se toca en Etapa 2.
 
-## Subagents canónicos (12) → `agents/<name>.md`
+## Subagents (17) → `agents/<name>.md`
 
-Idénticos byte-a-byte entre `syv-docs/.claude/agents/` y
-`syv-frontend/syv-docs/.claude/agents/`. Una sola fuente canónica:
+Fuente canónica única: `syv-docs/.claude/agents/` (repo `syv-docs.git`, el SSOT
+del universo). Los 17 son byte-idénticos a syv-docs standalone.
 
-`syv-canon-codex`, `syv-canon-credos`, `syv-canon-cronologia`,
-`syv-canon-facciones`, `syv-canon-hitos`, `syv-juez-de-codigo`,
-`syv-juez-obsidian`, `syv-juez-reglas`, `syv-prompt-fixer`,
-`syv-scout-filesystem`, `syv-scout-internet`, `syv-scout-mermaid`.
+La "divergencia" detectada en Etapa 1 entre `syv-docs` y
+`syv-frontend/syv-docs/.claude/agents/` **NO era un conflicto de dos fuentes**:
+`syv-frontend` incrusta `syv-docs` como **submódulo** pineado a un commit viejo
+(`377e2dd`); los 5 archivos que diferían (`syv-canon`, `syv-narrativa`,
+`syv-narrativa-prosa`, `syv-personajes`, `syv-scout`) eran simplemente la versión
+anterior de los de syv-docs standalone (`757e715`+). Se descartó la variante
+vieja y se promovieron los 5 de syv-docs a canónicos. `agents/_divergent/`
+eliminado.
 
-Origen (idéntico en ambos): `syv-docs/.claude/agents/` y
-`syv-frontend/syv-docs/.claude/agents/`.
+`syv-frontend` obtiene estos agents vía su propio submódulo `syv-docs` — no
+necesita el harness para ellos (basta actualizar el puntero del submódulo).
 
-## Subagents DIVERGENTES (5) → `agents/_divergent/{docs,frontend}/<name>.md`
+## Cableado a proyectos
 
-Estos **difieren** entre los dos repos. Se preservan **ambas variantes** para
-fusión consciente en la **Etapa 4** (mejora continua). NO elegir fuente todavía.
-
-| Subagente | `docs/` (repo `syv-docs.git`) | `frontend/` (repo `syv-frontend.git`) |
-|---|---|---|
-| `syv-canon.md` | conservado | conservado |
-| `syv-narrativa.md` | conservado | conservado |
-| `syv-narrativa-prosa.md` | conservado | conservado |
-| `syv-personajes.md` | conservado | conservado |
-| `syv-scout.md` | conservado | conservado |
-
-## Pendiente Etapa 2 (NO ejecutado aún)
-
-Quitar de cada proyecto su `.agents/skills`, `.claude/skills`, `_skills`, `_x`,
-y `.claude/agents` correspondiente; cablear cada proyecto a este harness;
-commit + push + tag por repo.
+Cada repo git monta el harness como submódulo en `.agents/harness/` y expone lo
+que usa vía symlinks relativos en `.claude/skills/` y/o `.claude/agents/`. La
+raíz SyV (no-git) usa symlink relativo directo a `syv-harness/`.
