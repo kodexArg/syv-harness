@@ -12,7 +12,7 @@
 
 - group: etapa6-limpieza-raiz
   priority: normal
-  commit: pending
+  commit: 0cf4b3b
   changes:
     - chore: borrados residuos huérfanos de la raíz SyV (references/ 9 archivos, foundation/ 4 archivos, .migration/migration-index.md) — evidencia por grep+diff; hardware-profile movido a docs/hardware-profile-rtx5090.md; PENDIENTES-REVISION.md conservado
     - docs: comfy-divergence-decision marcado ejecutado; MANIFEST Etapa 6 + corrección de la nota stale de injertos (aplicados 2026-07-02)
