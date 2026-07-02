@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+- group: agent-team-syv
+  priority: high
+  commit: pending
+  changes:
+    - feat(commands): syv-orchestrator.md reescrito — mecánica endurecida portada de kdx-orchestrator (formación real de equipo TaskCreate/Agent/TaskUpdate/SendMessage/shutdown, escalera de stall, confianza asimétrica read/write, recon acotado, re-entrada con hard stops, señal ->), tabla de ruteo contexto→teammate, cierre estandarizado (gate + juez + changelog + syv-reporte)
+    - feat(agents): 5 teammates nuevos sonnet — syv-comfy (dueño ComfyUI), syv-diseno (identidad visual), syv-frontend (coordinador) + especialistas syv-frontend-astro (Astro 6.4/Cloudflare, syv.kodexarg.com) y syv-frontend-flutter (Dart 3.12, capa de presentación)
+    - docs(README): roster de 9 teammates
+
+- group: etapa6-limpieza-raiz
+  priority: normal
+  commit: pending
+  changes:
+    - chore: borrados residuos huérfanos de la raíz SyV (references/ 9 archivos, foundation/ 4 archivos, .migration/migration-index.md) — evidencia por grep+diff; hardware-profile movido a docs/hardware-profile-rtx5090.md; PENDIENTES-REVISION.md conservado
+    - docs: comfy-divergence-decision marcado ejecutado; MANIFEST Etapa 6 + corrección de la nota stale de injertos (aplicados 2026-07-02)
+    - chore(subproyectos): cruft removido (worktrees huérfano en syv-pj-flutter, lock muerto en syv-design-system); AGENTS.md de syv-image-generation corregido en su propio repo (86b8cd4, local)
+    - test: verificación completa en verde — gate de integridad, 3 selftests, YAML de los 5 agents nuevos, smoke del motor highlight-marks
+
 - group: syv-highlight-marks
   priority: high
   commit: 6df6868

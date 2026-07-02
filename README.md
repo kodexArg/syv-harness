@@ -54,6 +54,24 @@ skills/agents/commands de todos los sub-proyectos. Los sub-repos ya **no** lleva
   estructurada; `kdx-comfyui-telegram`/`kdx-send-to-telegram` para avisos
   fuera de sesión.
 
+### Roster de teammates (Agent Team)
+
+| Teammate | Rol |
+|---|---|
+| `syv-canon` | Corpus 0–6, atlas/facciones/trasfondo/proyecto |
+| `syv-personajes` | Corpus, personajes |
+| `syv-narrativa` | Corpus, relatos/diégesis |
+| `syv-juez-de-codigo` | Auditoría/cierre de calidad; veredicto vuelve al lead |
+| `syv-scout` | Lecturas, inventario, barridos amplios (haiku) |
+| `syv-prompt-fixer` | Repara prompts incoherentes/rotos |
+| `syv-comfy` | Imagen/video/voz vía ComfyUI |
+| `syv-diseno` | Identidad visual, reportes, galerías |
+| `syv-frontend` | Frontend web + app; despacha `syv-frontend-astro`/`syv-frontend-flutter` |
+
+Código de sub-repos sin dueño específico usa el velocity loop genérico
+(`orch-planner`/`orch-builder`), auditado por `syv-juez-de-codigo`. Detalle de
+la mecánica de despacho en `commands/syv-orchestrator.md`.
+
 ## Estado
 
 - **Etapa 1 — consolidar:** ✅ skills + agents + commands en este repo.
