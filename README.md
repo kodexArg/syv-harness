@@ -13,7 +13,7 @@ proyectos fuera de `~/Dev/SyV`.
 syv-harness/
 ├── skills/              19 skills consolidados (nombre plano, sin colisión)
 ├── agents/              17 subagents canónicos (divergentes ya fusionados)
-├── commands/            4 slash-commands (goal, syv-orchestrator, syv-kodex-style, syv-obsidian-highlight)
+├── commands/            4 slash-commands (goal, syv-orchestrator, syv-kodex-style, syv-highlight-marks)
 ├── MANIFEST.md          origen de cada artefacto
 └── README.md
 ```

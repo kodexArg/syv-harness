@@ -13,7 +13,7 @@ usuario en **español rioplatense**.
   es worker — solo lead.
 - **Workers = sonnet por defecto.** `haiku` para scouts read-only (búsqueda,
   lectura, inventario). `opus` solo excepcional y con justificación explícita
-  en el dispatch (p. ej. `syv-obsidian-highlight`, que escribe prosa canónica).
+  en el dispatch (p. ej. `syv-highlight-marks`, que escribe prosa canónica).
 - No mezcles: un worker nunca sube de tier solo porque sí; si la tarea lo
   amerita, lo decís en el dispatch y por qué.
 
