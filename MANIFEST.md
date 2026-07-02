@@ -127,12 +127,35 @@ hizo en esta pasada (fuera de alcance de "layout cleanup").
 conservarse. `.agents/skills/` quedó vacío y también se eliminó; solo persiste
 `.agents/mcp_config.json` en la raíz de SyV.
 
-**Conflicto no resuelto (fuera de mi scope, solo reportado)**: el doc de
+**Injertos aplicados (2026-07-02, actualización de esta nota)**: el doc de
 divergencia recomendaba injertos de contenido en los 3 skills "merge"
 (`comfyui-prompt-engineer`, `comfyui-video-pipeline`,
 `comfyui-workflow-builder`) — ejemplos good/bad de prompt, sección
-AnimateDiff, tabla de Motion LoRAs, tabla VRAM extendida. Verificado que el
-harness actual tiene esos 3 archivos con el mismo tamaño de línea que la
-versión "B" original (74/94/113 líneas) — **los injertos recomendados no se
-aplicaron**. Esos archivos están en la lista de "no editar" de este dispatch
-(propiedad de otro worker); se deja constancia para que se complete aparte.
+AnimateDiff, tabla de Motion LoRAs, tabla VRAM extendida. Estos injertos ya
+**fueron aplicados** por otro worker: los 3 `SKILL.md` crecieron a 122/119/118
+líneas (desde 74/94/113) y contienen las secciones correspondientes
+(ejemplos good/bad por modelo, Motion LoRAs de cámara + AnimateDiff V3,
+estimación de VRAM). Nota: se reconstruyeron desde el propio doc de
+divergencia, no copiados verbatim de la fuente Family A original (irrecuperable).
+
+## Etapa 6 — limpieza de residuos raíz (2026-07-02)
+
+Limpieza conservadora de `SyV/{foundation,references,.migration}/`: cada
+candidato se verificó con `grep -r` (raíz SyV, `syv-harness/`, todos los
+`AGENTS.md`/`CLAUDE.md` de subproyectos) antes de tocarlo. Cero referencias
+vivas encontradas para lo borrado.
+
+| Candidato | Acción | Evidencia |
+|---|---|---|
+| `SyV/references/*.md` (9 archivos: models, lora-training, staleness-report, prompt-templates, research-log, troubleshooting, voice-synthesis, workflows, evolution) | **Borrado** | Contenido de Family A pre-Z-Image-Turbo (InstantID/PuLID como "estado del arte", sin mención de Z-Image Turbo). `diff` contra `skills/comfyui-video-production/references/evolution.md` y `skills/comfyui-research/references/models.md` confirma que son versiones **completamente distintas y ya reescritas** en el harness (stubs fechados vigentes vs. prosa genérica de 2026-02/03). Sin backlinks en ningún `.md` del árbol. |
+| `SyV/foundation/agent-persona.md` | **Borrado** | Persona "VideoAgent" de Family A, sin referencias; superseded por el house style real de los skills B. |
+| `SyV/foundation/api-quick-ref.md` | **Borrado** | Duplica 1:1 el contrato HTTP ya documentado en `skills/comfyui-api/SKILL.md` (B). Sin backlinks. |
+| `SyV/foundation/model-landscape.md` | **Borrado** | Landscape de modelos con fecha 2026-03-18, anterior a la adopción de Z-Image Turbo (jun-2026); referencia `references/models.md` (ya borrado). Sin backlinks. |
+| `SyV/foundation/skill-registry.md` | **Borrado** | Registro de dependencias de skills de Family A completa (incluye `project-manager`, `comfyui-character-gen` — ambos ya retirados según el doc de divergencia). Sin backlinks. |
+| `SyV/foundation/hardware-profile.md` | **Movido** → `syv-harness/docs/hardware-profile-rtx5090.md` | Único archivo con datos reales de máquina (RTX 5090, 32GB VRAM, flags de lanzamiento). `comfy-divergence-decision-20260701.md:75,179` cita explícitamente esta ruta como "scaffold fantasma que no existe" — la referencia describe su ausencia, no una dependencia viva; se preserva por su contenido único, no por esa cita. |
+| `SyV/.migration/migration-index.md` | **Borrado** | Instrucciones de migración de metadata YAML (tags→taxonomía, wikilinks) para workers del corpus Obsidian. Verificado: `alerta-spoiler*` (legacy) ya no aparece en contenido activo de `syv-docs/` (solo en tests/tools/docs que documentan el término legacy) → migración cerrada. Sin referencias vivas en el árbol. |
+| `SyV/.migration/PENDIENTES-REVISION.md` | **Conservado intacto** | Decisiones de canon pendientes de revisión con kodex (identidades duplicadas, clasificación de `los-criptografos`, entidades sin ficha). Excluido explícitamente del dispatch. |
+| `syv-harness/docs/comfy-divergence-decision-20260701.md` | **Marcado como ejecutado** (línea de estado al tope, sin mover) | Los 3 merges de contenido que reportaba (ver nota "Injertos aplicados" arriba) fueron completados por otro worker el 2026-07-02; junto con los injertos evaluables por este worker (retiros, migraciones de skill), el doc queda íntegramente ejecutado; se anota el estado en vez de borrar el registro de decisión. |
+
+**Conflictos/dudas — ninguno.** Todos los candidatos tuvieron evidencia
+concluyente (grep vacío + diff de contenido); nada quedó en zona gris.

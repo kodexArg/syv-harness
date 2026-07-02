@@ -4,7 +4,7 @@
 
 - group: agent-team-syv
   priority: high
-  commit: pending
+  commit: 60bdb44
   changes:
     - feat(commands): syv-orchestrator.md reescrito — mecánica endurecida portada de kdx-orchestrator (formación real de equipo TaskCreate/Agent/TaskUpdate/SendMessage/shutdown, escalera de stall, confianza asimétrica read/write, recon acotado, re-entrada con hard stops, señal ->), tabla de ruteo contexto→teammate, cierre estandarizado (gate + juez + changelog + syv-reporte)
     - feat(agents): 5 teammates nuevos sonnet — syv-comfy (dueño ComfyUI), syv-diseno (identidad visual), syv-frontend (coordinador) + especialistas syv-frontend-astro (Astro 6.4/Cloudflare, syv.kodexarg.com) y syv-frontend-flutter (Dart 3.12, capa de presentación)

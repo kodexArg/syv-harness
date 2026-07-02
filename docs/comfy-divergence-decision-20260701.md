@@ -1,3 +1,6 @@
+> **EJECUTADA (2026-07-02):** los injertos recomendados en este reporte ya
+> fueron aplicados. Se conserva como registro de la decisión.
+
 # Divergencia ComfyUI: Family A (`SyV/.agents/skills`) vs Family B (`syv-harness/skills`)
 
 Reporte de solo-lectura para la decisión de merge de kodex. No se modificó
