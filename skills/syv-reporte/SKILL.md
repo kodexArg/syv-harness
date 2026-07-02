@@ -101,3 +101,20 @@ compilar nada ni linkear hojas externas.
 > Abrí el `.html` y mirá: ¿arranca con el logo? ¿una sola columna en mobile?
 > ¿nada de neón salvo el glow? ¿prosa sin cajas con borde? Si algo falla,
 > corregilo antes de entregar.
+
+## Gate de validación: drift de tokens (obligatorio)
+
+Antes de entregar cualquier reporte, corré:
+
+```
+python3 scripts/check_drift_tokens.py
+```
+
+Compara los `--syv-*` inlineados en `templates/report.html` contra el SSOT
+(`~/Dev/SyV/syv-design-system/astro+svelte/syv.tokens.css`) y deben ser
+**byte-idénticos** (tras normalizar espacios). **Exit 1 bloquea la entrega**:
+imprime el diff token por token (nombre · valor template · valor SSOT) más los
+tokens presentes en un solo lado. Si falla, **no toques los valores vos** —
+reportá el drift; la corrección del template contra el SSOT la decide kodex.
+`--selftest` corre fixtures embebidos (uno OK, uno con drift forzado) para
+validar el propio script.
