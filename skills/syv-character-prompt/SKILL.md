@@ -1,16 +1,15 @@
 ---
 name: syv-personaje
-description: |
-  Genera un personaje completo y canónico del universo Subordinación y Valor (SyV):
-  1. Usa el motor procedural de syv-pj-api / syv-pj (o sampling fiel a las reglas) para stats, facción, rango, equipo, aspectos, etc.
-  2. Enriquece con lore real de syv-docs (facciones, atlas, diegesis, relatos).
-  3. Escribe historia completa en el estilo de los personajes del vault.
-  4. Construye prompt de imagen detallado estilo tenebrista/chiaroscuro (como en syv-image-generation).
-  5. Genera imagen en ComfyUI (baja resolución, vertical proporción Fibonacci 13:21 o 832x1344 aprox, apto 8GB).
-  6. Produce una card HTML autocontenida con kdx-report (o syv-reporte) que muestra la imagen + ficha completa + datos de generación.
-  7. Guarda todo en ~/Documents/SyV-Personajes/ (html + imagen + json + prompt).
-  8. Abre el HTML en el navegador (chrome-devtools) para que se vea la card.
-  Reutilizable como skill. Todo determinista/reproducible por semilla donde aplique.
+description: >-
+  Genera un personaje jugable e ilustrado completo del universo Subordinación
+  y Valor (SyV): stats/facción/rango/equipo por el motor procedural de
+  syv-pj-api, historia en el tono canónico, prompt de imagen tenebrista para
+  ComfyUI, y una card HTML final con imagen + ficha. Invocá cuando kodex pida
+  "/syv-personaje", "generame un personaje de SyV", "creá un PJ/NPC
+  ilustrado", "quiero una ficha con retrato de [facción]". NO cubre escribir
+  diégesis/cuentos (usá `04-crear-diegesis`) ni comparar variantes de estilo
+  visual sin ficha de personaje (usá `style-gallery`). Reutilizable;
+  reproducible por semilla donde aplica.
 ---
 
 # syv-personaje — Harness completo para generar personajes ilustrados de SyV
@@ -20,7 +19,7 @@ Este skill implementa un **nuevo flujo de trabajo** para producir personajes jug
 ## Principios del harness
 
 - **Procedural primero**: usa las reglas y catálogos oficiales de `syv-pj` / `syv-pj-api` (generacion-procedural.md + recursos).
-- **Lore real**: la historia y detalles visuales salen de `syv-docs/` (nunca inventes facciones, ciudades, credos).
+- **Lore real, vía SSOT**: la historia y detalles visuales salen de `syv-docs/`, consultado por la MCP `mcp__markdown-vault-syv__*` (`search mode="hybrid"`, `read`) — nunca `grep`/`Read` directo al filesystem como fuente de verdad (ver `.claude/rules/mcp-es-la-ssot.md`). Nunca inventes facciones, ciudades, credos.
 - **Imagen fiel**: prompt construido para el estilo característico del proyecto (tenebrist oil painting, chiaroscuro, paleta reducida, retrato bust, proporciones verticales Fibonacci).
 - **Baja resolución por defecto**: 768x1248 o 832x1344 (Fib 13:21), apto para GPUs de 8 GB con --lowvram.
 - **Entregable único y bonito**: una card HTML autocontenida (kdx-report o syv-reporte) con la foto + stats + historia + metadatos completos de generación.
@@ -30,7 +29,7 @@ Este skill implementa un **nuevo flujo de trabajo** para producir personajes jug
 ## Requisitos / herramientas que usa este skill
 
 - Python + el código de `Dev/SyV/syv-pj-api` y `syv-pj` (catálogos en vendor o resources).
-- Acceso a `syv-docs/` (markdown-vault-syv o lectura directa) para lore.
+- Acceso a `syv-docs/` vía MCP `markdown-vault-syv` (SSOT primaria) para lore.
 - ComfyUI skill (`syv-harness/skills/comfyui` o `comfyctl`).
 - Workflow de retrato de `Dev/SyV/syv-image-generation/workflows/` (o uno compatible).
 - kdx-report (o syv-reporte para estética SyV "Diseño Verde/Naranja").

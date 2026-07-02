@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+- group: harness-modernization-agents
+  priority: high
+  commit: pending
+  changes:
+    - refactor(agents): 17 subagents migrados de mcp__obsidian-syv__* a mcp__markdown-vault-syv__* como vía primaria; descriptions con triggers proactivos; política sonnet-first (opus solo justificado: canon, narrativa, prosa, prompt-fixer); cero fable
+
+- group: skills-descriptions-determinismo
+  priority: high
+  commit: pending
+  changes:
+    - feat(03-estilo-literario): scripts/check_negations.py — lint determinista Regla 6, selftest OK
+    - feat(comfyui-api): scripts/run_workflow.py — encolar+polling condicionado+descarga, selftest OK
+    - docs(skills): descriptions reescritas con triggers ES/EN y deslindes en 03-estilo-literario, 04-crear-diegesis, syv-character-prompt, syv-design-system-agnostic-version, syv-design-system-x, style-gallery, comfyui-api; referencias SSOT markdown-vault-syv reforzadas en 04-crear-diegesis, syv-character-prompt, syv-md-to-html
+
+- group: doctrina-orquestacion
+  priority: high
+  commit: pending
+  changes:
+    - docs(commands): syv-orchestrator.md reescrito — lead fable, workers sonnet, Agent Teams + report-file contract, preflight markdown-vault-syv con HALT, cierre con syv-reporte; triggers en goal/syv-kodex-style/syv-obsidian-highlight; README con sección de doctrina
+
+- group: etapa5-layout-cleanup
+  priority: normal
+  commit: pending
+  changes:
+    - feat(skills): migradas al harness comfyui-inventory, comfyui-prompt-interview, comfyui-research, comfyui-video-production, comfyui-voice-pipeline, video-assembly (desde SyV/.agents/skills, Family A); las 6 iteradas: español-first, triggers, contratos fantasma eliminados, sleep incondicional corregido en instance-management.md
+    - feat(skills): injertos del doc de divergencia reconstruidos en comfyui-prompt-engineer (AnimateDiff, good/bad, PuLID), comfyui-video-pipeline (frame-count, Motion LoRAs), comfyui-workflow-builder (VRAM extendida)
+    - docs(MANIFEST): Etapa 5 registrada; en SyV/.agents/skills quedan en cuarentena comfyui-lora-training y video-publisher (decisión de kodex pendiente)
+
 - group: syv-reporte-hardening
   priority: high
   commit: a1aec02

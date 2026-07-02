@@ -1,5 +1,5 @@
 ---
-description: Aprende del estilo de kodex comparando mi prosa generada vs cómo él la modificó (1_/4_/5_), y vuelca 3 aprendizajes a memoria + engram.
+description: Aprende del estilo de kodex comparando mi prosa generada vs cómo él la modificó (1_/4_/5_), y vuelca 3 aprendizajes a memoria + engram. Trigger — se corre a mano tras el aviso del hook pre-push, o cuando kodex pide "aprendé de mis correcciones"/"actualizá el canon de estilo".
 ---
 
 # /syv-kodex-style — aprender del lápiz rojo de kodex

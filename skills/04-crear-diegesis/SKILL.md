@@ -1,7 +1,16 @@
 ---
 title: Crear Diégesis
 name: crear-diegesis
-description: Creador iterativo de diégesis narrativas - convierte contextos en historias canónicas, valida coherencia y guía la escritura párrafo a párrafo
+description: >-
+  Guiá la creación iterativa de una diégesis nueva (cuento, artículo de
+  worldbuilding, historia progresiva) para Subordinación y Valor (SyV) en dos
+  fases: clarificación + validación de canon, luego escritura párrafo a
+  párrafo. Invocá cuando kodex escriba "/crear-diegesis", "quiero escribir
+  una historia de SyV", "armá un cuento ambientado en Dársena", "nueva
+  entrada de canon/diégesis", o al crear archivos nuevos en `4_diegesis/`.
+  NO cubre corrección de estilo de un texto ya existente (usá
+  `03-estilo-literario` para eso), ni edición de metadata/frontmatter suelta,
+  ni fixes/refactors ajenos a narrativa.
 version: 1.0.0
 ---
 
@@ -75,6 +84,12 @@ Ask **only the questions you genuinely need** to understand the user's intent. E
   - **Ubicaciones**: Do locations exist or need creation?
   - **Tecnología**: Does tech level match Anatema Mecánico era?
   - **Estilo**: Does narrative intent fit Canon?
+
+**SSOT del corpus**: toda consulta de canon (facciones, ubicaciones,
+cronología, personajes existentes) pasa por la MCP `mcp__markdown-vault-syv__*`
+(`search mode="hybrid"`, `read`, `get_backlinks`) — nunca `grep`/`Read` directo
+al filesystem de `syv-docs/` como fuente de verdad. Ver
+`.claude/rules/mcp-es-la-ssot.md`.
 
 - **If conflicts detected**:
   - Surface them honestly to the user

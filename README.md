@@ -36,6 +36,24 @@ skills/agents/commands de todos los sub-proyectos. Los sub-repos ya **no** lleva
 `.claude/` es lo que les pertenece: `rules/` (ADRs, nunca consolidados),
 `settings*.json` y locks/worktrees locales.
 
+## Doctrina de orquestación (Agent Teams)
+
+- **Lead = fable** (modelo de sesión); **workers = sonnet** por defecto,
+  **haiku** para scouts read-only, **opus** excepcional y justificado (nunca
+  fable como worker). Ver `commands/syv-orchestrator.md` para el detalle.
+- **Agent Teams intensivo**: `TaskCreate`/`TaskUpdate` compartidos +
+  `SendMessage`, **report-file contract** (el worker escribe su reporte
+  completo a un archivo; el mensaje final es solo el path) y **archivos
+  disjuntos por worker**.
+- **Español-first**: todo contenido visible a kodex en español; nombres de
+  funciones/variables/archivos internos en inglés.
+- **SSOT del corpus**: se opera por la MCP `markdown-vault-syv`
+  (`.claude/rules/mcp-es-la-ssot.md`); si cae, HALT — no fallback a
+  filesystem. Para código, la vía primaria de memoria es `codebase-memory-mcp`.
+- **Reportes**: skill `syv-reporte` (basado en `kdx-report`) para prosa
+  estructurada; `kdx-comfyui-telegram`/`kdx-send-to-telegram` para avisos
+  fuera de sesión.
+
 ## Estado
 
 - **Etapa 1 — consolidar:** ✅ skills + agents + commands en este repo.

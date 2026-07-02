@@ -1,5 +1,5 @@
 ---
-description: Completa todas las llaves {…} pendientes en 1_trasfondo/hitos/ (best effort, voz del Archivista) y reemplaza en todos los archivos.
+description: Completa todas las llaves {…} pendientes en 1_trasfondo/hitos/ (best effort, voz del Archivista) y reemplaza en todos los archivos. Trigger — el usuario dice "completá los hitos", "rellená las llaves", o pide terminar el trasfondo pendiente en 1_trasfondo/hitos/.
 ---
 
 # /goal — completar las llaves `{…}` de los hitos

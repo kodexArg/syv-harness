@@ -1,5 +1,5 @@
 ---
-description: Loop en vivo que barre una CARPETA (recursiva) buscando los <mark> de colores de Highlightr y refactoriza la prosa según el color (rojo→reescribir · naranja/amarillo→refactor · gris→flujo · verde→aprobar). Edita por filesystem (default) o por MCP. Params: intervalo · carpeta/archivo · backend.
+description: Loop en vivo que barre una CARPETA (recursiva) buscando los <mark> de colores de Highlightr y refactoriza la prosa según el color (rojo→reescribir · naranja/amarillo→refactor · gris→flujo · verde→aprobar). Edita por filesystem (default) o por MCP. Params: intervalo · carpeta/archivo · backend. Trigger — kodex marcó texto con Highlightr en Obsidian y pide "corré el loop de highlights"/"barré las marcas de <carpeta>". Corre en opus por justificación explícita (escribe prosa canónica).
 argument-hint: "[intervalo] [carpeta|archivo|.] [--via fs|mcp] — ej. 5m . · 5m 4_diegesis · 2m relato.md --via mcp"
 model: opus
 ---

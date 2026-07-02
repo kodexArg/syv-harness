@@ -1,11 +1,16 @@
 ---
 name: style-gallery
-description: >
-  Use when comparing image-generation styles in ComfyUI: "dame N opciones de
-  estilo", "mostrame estilos en el navegador", "quiero ver estilos lado a lado",
-  "comparar estilos de retrato", style-exploration galleries for ComfyUI.
-  Produces a dark side-by-side HTML gallery with numbered cards, labels,
-  descriptions, full prompts, and a shared negative + sampler footer.
+description: >-
+  Generá una galería HTML lado a lado comparando N variantes de estilo de
+  imagen en ComfyUI (retratos, mismo sujeto/seed, distinto style_clause).
+  Invocá cuando kodex pida "dame N opciones de estilo", "mostrame estilos en
+  el navegador", "quiero ver estilos lado a lado", "comparar estilos de
+  retrato", "explorar estilos", "style gallery". Produce cards numeradas con
+  label, descripción, prompt completo y footer con negativo/sampler
+  compartidos. NO genera un personaje/ficha completa (usá
+  `syv-character-prompt` para eso) ni carga la identidad visual de SyV en
+  contexto (usá `syv-design-system-agnostic-version` primero si necesitás
+  paleta/mood antes de armar los `style_clause`).
 triggers:
   - comparar estilos
   - opciones de estilo

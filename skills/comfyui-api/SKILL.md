@@ -1,6 +1,15 @@
 ---
 name: comfyui-api
-description: Conectate a una instancia de ComfyUI corriendo, encolá workflows, monitoreá la ejecución y recuperá resultados vía la API REST directa. Usar cuando ejecutás workflows de ComfyUI o chequeás el estado del servidor sin pasar por el MCP.
+description: >
+  Encolá un workflow ComfyUI en formato API, esperá a que termine (polling
+  condicionado, con timeout) y bajá la(s) imagen(es) resultante(s) — todo con
+  un solo script determinista, sin curl manual. Usar cuando el pedido es
+  "corré este workflow", "encolá esto en comfy", "generá con este JSON",
+  "mandá este prompt a comfyui y traeme el resultado", o cuando falla el MCP
+  y hace falta hablarle a la API REST directo. Cubre también diagnóstico de
+  servidor (`/system_stats`) y cancelación/liberación de VRAM. NO cubre
+  arrancar/parar el servidor (ver skill `comfyui`) ni redactar el prompt en sí
+  (ver `comfyui-prompt-engineer` / `comfyui-generate-character`).
 ---
 
 # comfyui-api — API REST directa de ComfyUI
@@ -8,6 +17,25 @@ description: Conectate a una instancia de ComfyUI corriendo, encolá workflows, 
 Complementa al skill `comfyui` (que resuelve el root y el ciclo de vida del
 servidor): este skill cubre el **contrato HTTP** para encolar, pollear y
 recuperar resultados.
+
+## Script determinista (preferido sobre curl manual)
+
+```bash
+python3 ~/Dev/SyV/syv-harness/skills/comfyui-api/scripts/run_workflow.py \
+  WORKFLOW.json --url http://127.0.0.1:8188 --timeout 900 --interval 5 \
+  --out-dir ~/Dev/SyV/syv-image-generation/prompts/inbox/<slug>/
+```
+
+Hace las 4 cosas en un solo paso: health-check, `POST /prompt`, loop de
+polling **condicionado y con timeout** (nunca `sleep` ciego — cada iteración
+chequea `/history/<id>` y sale por completado, error o timeout), y descarga
+de cada imagen de salida vía `/view`. Devuelve JSON `{prompt_id, files}` por
+stdout. Exit codes: `0` ok · `1` args/archivo inválido · `2` server
+inalcanzable · `3` error de ejecución reportado por ComfyUI · `4` timeout.
+
+Preferí este script sobre armar curl a mano — ya contempla el caso de
+servidor caído, workflow inválido y timeout largo (video puede tardar
+15-30 min, default `--timeout 900`).
 
 ## Configuración
 

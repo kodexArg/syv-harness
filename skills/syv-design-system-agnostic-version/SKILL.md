@@ -1,13 +1,17 @@
 ---
 name: syv-design-system-agnostic-version
-description: >
-  Load the full Subordinación y Valor design language into context — palettes,
-  faction colors, typography, logo geometry, spacing, glow rules — in a
-  platform-agnostic form. Invoke before designing, styling, or prompting
-  anything in the SyV universe (CSS, Flutter/Dart, ComfyUI prompts, HTML,
-  slides, game assets, pixel art). Triggers: "diseño SyV", "paleta de SyV",
-  "colores de facción", "estilo del universo", "prompt de personaje", "avatares SyV",
-  or any task that requires the SyV visual identity regardless of output target.
+description: >-
+  Cargá la identidad visual completa de Subordinación y Valor (SyV) en
+  contexto — paletas, colores de facción, tipografía, geometría del logo,
+  spacing, reglas de glow — en forma agnóstica de plataforma (sin CSS, sin
+  clases Flutter, sin boilerplate de ComfyUI). Invocá ANTES de diseñar,
+  estilizar o promptear cualquier cosa del universo SyV: CSS, Flutter/Dart,
+  prompts de ComfyUI/SD, HTML, slides, assets de juego, pixel art. Triggers:
+  "diseño SyV", "paleta de SyV", "colores de facción", "estilo del universo",
+  "prompt de personaje", "avatares SyV", "qué colores usa [facción]". NO
+  cubre implementación final en un framework concreto (para CSS/Astro usá
+  `syv-design-system-x`; para armar el HTML de un reporte usá `syv-reporte`
+  o `syv-md-to-html`) ni comparación de estilos de imagen (`style-gallery`).
 ---
 
 # SyV Design System — Agnostic Version

@@ -1,6 +1,18 @@
 ---
 name: syv-verde-design
-description: Use this skill to generate well-branded interfaces and assets for Subordinación y Valor (SyV) — Diseño Verde, the clandestine phosphor-green variant of the kodexArg SyV design system — either for production or throwaway prototypes/mocks. Contains essential design guidelines, colors, type, fonts, assets, and UI kit components for prototyping a dystopian, regressive sci-fi terminal aesthetic.
+description: >-
+  Implementá interfaces y assets con "Diseño Verde" — el sistema de diseño
+  productivo de Subordinación y Valor (SyV), con tokens CSS, tipografía,
+  fuentes, assets y componentes UI listos para usar. Invocá cuando kodex pida
+  código/HTML/CSS/mockups concretos con la estética SyV: "hacé una interfaz
+  con el diseño de SyV", "armá un mock/prototipo verde", "usá los tokens de
+  SyV", "componentes UI kit de SyV", tanto para producción como para
+  prototipos descartables. A diferencia de
+  `syv-design-system-agnostic-version` (que carga la identidad visual en
+  contexto sin sintaxis de ningún framework, para usar en prompts de imagen
+  u otro target no-web), este skill trabaja directamente con `styles.css` y
+  componentes listos para copiar. NO cubre convertir un `.md` del corpus a
+  HTML (usá `syv-md-to-html` o `syv-reporte` para eso).
 user-invocable: true
 ---
 

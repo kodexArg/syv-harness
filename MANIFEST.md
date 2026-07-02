@@ -95,3 +95,48 @@ estética **verificada byte-a-byte contra
 sin naranja ni Presentation Orange), español-first, autocontenido). Se
 refrescó `SKILL.md` para citar `kdx-report` (nombre actual) en vez del
 nombre viejo `kdx-reporte-html`. No se creó un duplicado.
+
+## Etapa 5 — layout cleanup Family A (`SyV/.agents/skills`) (2026-07-01)
+
+Ejecutado contra `docs/comfy-divergence-decision-20260701.md`. Los 5 skills
+con overlap directo (`comfyui-api`, `comfyui-prompt-engineer`,
+`comfyui-troubleshooter`, `comfyui-video-pipeline`, `comfyui-workflow-builder`)
+ya estaban resueltos por otro worker vía keep-B/merge desde el harness global
+(ver Etapa 4) — se **borraron** sus copias en `SyV/.agents/skills/` (Family A,
+dead weight, sin contenido nuevo que injertar más allá de lo que el doc de
+divergencia ya listó).
+
+**Migrados tal cual (layout only, sin reescritura de contratos fantasma)** a
+`skills/<name>/`: `comfyui-inventory`, `comfyui-prompt-interview` (incl.
+`eval/`), `comfyui-research` (incl. `references/watch-list.yaml`),
+`comfyui-video-production` (incl. `references/` y `eval/`),
+`comfyui-voice-pipeline`, `video-assembly`. **Pendiente de seguimiento**: su
+prosa sigue en inglés y varios contratos (`state/inventory.json`,
+`projects/{project}/`) son scaffolding fantasma — el doc de divergencia
+recomienda reescribirlos contra `comfyctl`/`syv-image-generation` real; no se
+hizo en esta pasada (fuera de alcance de "layout cleanup").
+
+**Retirados** (superseded, borrados sin migrar): `comfyui-character-gen`
+(reemplazado por `comfyui-generate-character` de B) y `project-manager`
+(scaffold `projects/{project}/` fantasma, reemplazado por la convención real
+`syv-image-generation/`).
+
+**Dejados en `SyV/.agents/skills/` pendientes de decisión de kodex** (NO
+migrados, NO borrados — el doc de divergencia pide confirmación antes de
+tocarlos): `comfyui-lora-training` (¿sigue vigente el entrenamiento LoRA de
+personaje tras la migración a Z-Image Turbo?), `video-publisher` (depende de
+otros skills — `youtube-uploader`, etc. — no auditados en este pase; hay que
+confirmar que existen antes de migrar). `.agents/skills/` en la raíz de SyV
+por lo tanto **sigue existiendo**, con solo estos 2 directorios, como carpeta
+de cuarentena explícita — no es el layout estándar final hasta que kodex
+resuelva ambos casos.
+
+**Conflicto no resuelto (fuera de mi scope, solo reportado)**: el doc de
+divergencia recomendaba injertos de contenido en los 3 skills "merge"
+(`comfyui-prompt-engineer`, `comfyui-video-pipeline`,
+`comfyui-workflow-builder`) — ejemplos good/bad de prompt, sección
+AnimateDiff, tabla de Motion LoRAs, tabla VRAM extendida. Verificado que el
+harness actual tiene esos 3 archivos con el mismo tamaño de línea que la
+versión "B" original (74/94/113 líneas) — **los injertos recomendados no se
+aplicaron**. Esos archivos están en la lista de "no editar" de este dispatch
+(propiedad de otro worker); se deja constancia para que se complete aparte.

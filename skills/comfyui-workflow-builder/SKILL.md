@@ -101,6 +101,11 @@ como referencia versionada.
 | ControlNet (c/u) | +1.5GB |
 | Wan 14B | 20GB |
 | Wan 1.3B | 5GB |
+| FaceDetailer (pasada extra sobre cara) | +2-3GB |
+| AnimateDiff (motion module + sliding window) | +3-4GB |
+| AnimateDiff Lightning | +2GB |
+| Upscale (UltimateSDUpscale, por tile) | +1-2GB por tile activo |
+| VAE tileado (mitigación OOM) | reduce, no suma — usar si el VAE decode solo satura |
 
 ## Errores comunes a evitar
 

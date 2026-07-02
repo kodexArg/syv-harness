@@ -41,6 +41,17 @@ PEDIDO DE VIDEO
 **Primer+último frame** (exclusivo Wan 2.2 MoE): generar dos imágenes hero
 con personaje consistente, usar como frame inicial/final, Wan interpola.
 
+### Frame count por duración (a 16fps, múltiplos de 4+1)
+
+| Duración | Frames |
+|---|---|
+| 1s | 17 |
+| 2s | 33 |
+| 3s | 49 |
+| 5s | 81 |
+| 8s | 129 |
+| 10s | 161 |
+
 ## Pipeline 2 — FramePack (video largo, VRAM baja)
 
 VRAM invariante a la duración — hasta 60s @30fps en 6GB. Compresión de
@@ -51,6 +62,20 @@ Usar cuando: video >10s, VRAM limitada, o generación batch.
 
 Motion LoRAs para cámara (pan/zoom/tilt/roll), sliding context window para
 duración infinita, muy rápido con Lightning (4-8 steps).
+
+### Motion LoRAs de cámara
+
+| Movimiento | LoRA | Peso típico | Nota |
+|---|---|---|---|
+| Zoom in | `v2_lora_ZoomIn.ckpt` | 0.6-0.8 | combina bien con push hacia el sujeto |
+| Zoom out | `v2_lora_ZoomOut.ckpt` | 0.6-0.8 | revela contexto/escena |
+| Pan left/right | `v2_lora_PanLeft.ckpt` / `PanRight.ckpt` | 0.5-0.7 | pesos altos generan jitter lateral |
+| Tilt up/down | `v2_lora_TiltUp.ckpt` / `TiltDown.ckpt` | 0.5-0.7 | útil para reveal de personaje de pies a cabeza |
+| Roll (clockwise/counter) | `v2_lora_RollingClockwise.ckpt` / `RollingAnticlockwise.ckpt` | 0.4-0.6 | efecto fuerte, usar con moderación |
+
+Combinar dos Motion LoRAs (p.ej. zoom + pan) rara vez rinde bien — el peso
+combinado suele superar 1.0 efectivo y generar movimiento errático; preferir
+uno dominante (0.7+) y el segundo muy bajo (≤0.3) si hace falta mezclar.
 
 | Parámetro | Standard | Lightning |
 |---|---|---|

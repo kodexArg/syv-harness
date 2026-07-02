@@ -84,6 +84,11 @@ Tipos de callout reconocidos → clase: `info/note/abstract`→note · `tip/succ
 - **Siempre con el logo arriba** (marca militar + wordmark). No lo quites.
 - **El corpus no se toca**: el `.md` fuente es de solo lectura; este skill solo
   **lee** y produce un `.html` derivado aparte.
+- **Ubicar el archivo vía SSOT**: si no tenés ya la ruta exacta, resolvela con
+  `mcp__markdown-vault-syv__search`/`list_documents` (nunca `grep`/`find` sobre
+  el corpus como método de búsqueda — ver `.claude/rules/mcp-es-la-ssot.md`).
+  Una vez tenés el path relativo, `render.py` lee el archivo directo del
+  filesystem del vault (necesita el path real para el render determinista).
 
 ## Salida y verificación
 

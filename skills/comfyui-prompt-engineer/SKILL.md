@@ -43,14 +43,62 @@ Reglas de prompting específicas por arquitectura de modelo. Cada modelo
 - Descripciones de movimiento concisas, CFG 5-7, tags mínimos, 20-50 palabras.
 - Foco en la acción/movimiento, no solo apariencia.
 
+## AnimateDiff
+
+- Motion module + sliding context window: describí acción/movimiento
+  primero, apariencia después — el motion module reacciona más a verbos de
+  movimiento ("walking forward", "turning head slowly") que a adjetivos
+  estáticos.
+- **Standard**: CFG 7-8, 20-25 steps, sampler `euler_ancestral`. Prompt como
+  SD1.5 (tags + descripción), 30-60 palabras.
+- **Lightning (4-8 steps)**: CFG 1.5-2.0, sampler `lcm`. Bajá la carga de
+  detalle del prompt — a tan pocos steps el modelo no alcanza a resolver
+  descripciones muy densas; priorizá 1-2 rasgos + el movimiento.
+- Motion LoRAs (pan/zoom/tilt/roll) se controlan por nodo, no por texto — no
+  hace falta describir el movimiento de cámara en el prompt si ya hay un
+  Motion LoRA cargado con ese propósito.
+- Ver `comfyui-video-pipeline` para la tabla completa de parámetros y el
+  pipeline de talking head.
+
 ## Con métodos de identidad
 
 - **InstantID**: no describir rasgos faciales (el modelo los provee); sí
-  describir ropa/pose/escena/luz. CFG 4-5.
-- **PuLID**: tolera algo de descripción facial. CFG 5-7.
-- **IP-Adapter FaceID**: describir el estilo deseado, no la cara.
+  describir ropa/pose/escena/luz. CFG 4-5 (subir a 6-7 quema la cara). Peso
+  de identidad típico 0.6-0.8; más de 0.8 rigidiza la expresión.
+- **PuLID**: tolera algo de descripción facial (edad aproximada, expresión
+  general: "confident smile", "tired eyes") sin que compita con la
+  identidad — a diferencia de InstantID, no hace falta omitirla del todo.
+  CFG 5-7. Peso de identidad 0.7-0.9; funciona mejor que InstantID en CFG
+  medio-alto porque su inyección es menos rígida.
+- **IP-Adapter FaceID**: describir el estilo deseado, no la cara. Peso
+  0.5-0.7 para no sobre-condicionar pose/expresión desde la referencia.
 - **Con LoRA de personaje**: trigger word siempre primero; no describir
   rasgos que el LoRA ya aprendió; variar pose/ropa/escena/luz.
+
+## Ejemplos good/bad por modelo
+
+**Z-Image Turbo** — bad: `1girl, masterpiece, best quality, detailed face,
+score_9` (tags booru, el text encoder Qwen3-4B los ignora como ruido). good:
+`cinematic portrait, tired soldier woman in her thirties, 35mm film, harsh
+side lighting, concrete wall background, film grain, photorealistic skin
+texture` (prosa fotográfica natural).
+
+**FLUX**: bad: `(masterpiece:1.4), (best quality:1.4), 1woman` (peso de
+sintaxis Pony/SDXL, FLUX no lo necesita y puede degradar coherencia). good:
+`a woman in her thirties standing in a rain-soaked alley, neon reflections
+on wet pavement, cinematic lighting, shot on 50mm lens` (lenguaje natural,
+estructura sujeto→escena→luz→cámara).
+
+**SDXL/Pony**: bad: `woman standing` (sin tags de calidad ni peso, el
+modelo rinde peor sin ellos). good: `masterpiece, best quality,
+photorealistic, (detailed skin texture:1.2), woman standing in a garden,
+soft afternoon light, shot on DSLR`.
+
+**InstantID**: bad: `a woman with green eyes and freckles, sharp jawline,
+looking at camera` (describe la cara, compite con la referencia de
+identidad). good: `wearing a worn leather jacket, standing in a rain-soaked
+street, cinematic lighting` (solo ropa/escena/luz, la cara la aporta la
+referencia).
 
 ## Negativos (solo Pony/SDXL/SD1.5 — Z-Image Turbo no usa negativo)
 

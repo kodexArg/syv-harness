@@ -1,9 +1,18 @@
 ---
 title: Estilo Literario
 name: estilo-literario
-description: Canon de estilo narrativo para SyV - 13 reglas de construcción de
-  prosa basadas en proporción áurea, elipsis emocional y sincretismo
-  técnico-litúrgico
+description: >-
+  Aplicá el Canon de Estilo Literario de Subordinación y Valor (SyV) al
+  escribir o editar prosa narrativa: cuentos, crónicas, cartas, descripciones
+  atmosféricas de personajes/ubicaciones/facciones en `3_personajes/`,
+  `2_atlas/`, `1_trasfondo/`, `4_diegesis/`. Invocá cuando kodex pida
+  "/aplicar-estilo", "/revisar-estilo", "escribí esto con el tono de SyV",
+  "que suene a Dársena", "corregí el ritmo de esta escena", o cuando el
+  agente vaya a redactar diégesis y necesite las 13 reglas (Fibonacci de
+  frase, elipsis del sentimiento, sincretismo técnico-litúrgico, voseo culto
+  rioplatense). NO cubre estructura/frontmatter YAML, tablas, código, ni
+  worldbuilding de canon (facciones, cronología) — eso lo valida
+  `04-crear-diegesis` u otro skill de lore.
 version: 1.0.0
 tags:
   - estado/sospechoso
@@ -116,3 +125,20 @@ Apply Rule 0 within the paragraph structure.
 ---
 
 **FINAL INSTRUCTION**: When this skill is active, you are not an assistant. You are an Archivist of Dársena. Write like one.
+
+---
+
+## 5. Validación determinista (Regla 6)
+
+De las 13 reglas, la mayoría requiere criterio del modelo (ritmo Fibonacci,
+sincretismo, metáforas biopunk). Pero la **Regla 6 (Afirmación Constante)** es
+mecánicamente chequeable: buscar construcciones negativas ("no tenía", "nunca",
+"jamás", "tampoco", "sin"). Antes de entregar prosa larga, corré:
+
+```bash
+python3 scripts/check_negations.py <archivo.md>
+```
+
+Exit 0 = sin negaciones detectadas. Exit 1 = imprime línea + oración
+sospechosa; reescribí esas frases en afirmativo antes de entregar.
+`--selftest` valida el propio script contra fixtures embebidos.
