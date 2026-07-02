@@ -5,9 +5,9 @@ description: |
   1. Usa el motor procedural de syv-pj-api / syv-pj (o sampling fiel a las reglas) para stats, facción, rango, equipo, aspectos, etc.
   2. Enriquece con lore real de syv-docs (facciones, atlas, diegesis, relatos).
   3. Escribe historia completa en el estilo de los personajes del vault.
-  4. Construye prompt de imagen detallado estilo tenebrista/chiaroscuro (como en syv-image-prompts).
+  4. Construye prompt de imagen detallado estilo tenebrista/chiaroscuro (como en syv-image-generation).
   5. Genera imagen en ComfyUI (baja resolución, vertical proporción Fibonacci 13:21 o 832x1344 aprox, apto 8GB).
-  6. Produce una card HTML autocontenida con kdx-reporte-html (o syv-reporte) que muestra la imagen + ficha completa + datos de generación.
+  6. Produce una card HTML autocontenida con kdx-report (o syv-reporte) que muestra la imagen + ficha completa + datos de generación.
   7. Guarda todo en ~/Documents/SyV-Personajes/ (html + imagen + json + prompt).
   8. Abre el HTML en el navegador (chrome-devtools) para que se vea la card.
   Reutilizable como skill. Todo determinista/reproducible por semilla donde aplique.
@@ -23,7 +23,7 @@ Este skill implementa un **nuevo flujo de trabajo** para producir personajes jug
 - **Lore real**: la historia y detalles visuales salen de `syv-docs/` (nunca inventes facciones, ciudades, credos).
 - **Imagen fiel**: prompt construido para el estilo característico del proyecto (tenebrist oil painting, chiaroscuro, paleta reducida, retrato bust, proporciones verticales Fibonacci).
 - **Baja resolución por defecto**: 768x1248 o 832x1344 (Fib 13:21), apto para GPUs de 8 GB con --lowvram.
-- **Entregable único y bonito**: una card HTML autocontenida (kdx-reporte-html o syv-reporte) con la foto + stats + historia + metadatos completos de generación.
+- **Entregable único y bonito**: una card HTML autocontenida (kdx-report o syv-reporte) con la foto + stats + historia + metadatos completos de generación.
 - **Archivado**: siempre guarda en `~/Documents/SyV-Personajes/<fecha>-<slug>/` (html, png, json, prompt.txt).
 - **Reutilizable**: todo está documentado aquí para que se pueda invocar de nuevo fácilmente.
 
@@ -31,9 +31,9 @@ Este skill implementa un **nuevo flujo de trabajo** para producir personajes jug
 
 - Python + el código de `Dev/SyV/syv-pj-api` y `syv-pj` (catálogos en vendor o resources).
 - Acceso a `syv-docs/` (markdown-vault-syv o lectura directa) para lore.
-- ComfyUI skill (`~/.agents/skills/comfyui` o `comfyctl`).
-- Workflow de retrato de `Dev/SyV/syv-image-prompts/workflows/` (o uno compatible).
-- kdx-reporte-html (o syv-reporte para estética SyV "Diseño Verde/Naranja").
+- ComfyUI skill (`syv-harness/skills/comfyui` o `comfyctl`).
+- Workflow de retrato de `Dev/SyV/syv-image-generation/workflows/` (o uno compatible).
+- kdx-report (o syv-reporte para estética SyV "Diseño Verde/Naranja").
 - chrome-devtools MCP para abrir el HTML en el navegador controlado.
 - Opcional: cuenta HF/Civitai para bajar modelos extra si se quiere.
 
@@ -109,9 +109,9 @@ Guarda `prompt.txt` (positivo + negativo) + `generation.json` (workflow usado, s
 ### 4. Generar la imagen con ComfyUI
 
 1. Asegúrate que ComfyUI esté arriba (skill comfyui):
-   `~/.agents/skills/comfyui/scripts/comfyctl start -- --lowvram --force-fp16`
+   `~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl start -- --lowvram --force-fp16`
 
-2. Carga un workflow de retrato (ej. `Dev/SyV/syv-image-prompts/workflows/syv_pixel_art_portrait.json` o uno realista compatible; ajusta para low VRAM).
+2. Carga un workflow de retrato (ej. `Dev/SyV/syv-image-generation/workflows/syv_pixel_art_portrait.json` o uno realista compatible; ajusta para low VRAM).
 
 3. Pega el prompt positivo/negativo.
 4. Fija resolución (832x1344 o similar), sampler (dpmpp o euler), steps 20-30, cfg 5-7, seed del generation.json.
@@ -144,7 +144,7 @@ Prepara un markdown corto pero completo:
 - Fecha: ...
 ```
 
-Invoca kdx-reporte-html (o syv-reporte si querés estética SyV más pura) pasándole ese markdown + la imagen.
+Invoca kdx-report (o syv-reporte si querés estética SyV más pura) pasándole ese markdown + la imagen.
 
 El resultado es un HTML autocontenido oscuro, mobile-first, con la imagen destacada en card + toda la info.
 
@@ -178,7 +178,7 @@ Toma captura de la card si querés registro visual.
 - `SKILL.md` (este)
 - `scripts/generate_base_character.py` — wrapper del procedural
 - `scripts/build_image_prompt.py` (recomendado) — helper para prompt
-- `references/` (puede copiar templates de kdx-reporte o syv-reporte)
+- `references/` (puede copiar templates de kdx-report o syv-reporte)
 - `examples/` (un ejemplo completo generado)
 
 ## Convenciones

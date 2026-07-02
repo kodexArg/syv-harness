@@ -16,7 +16,7 @@ Origen de cada artefacto consolidado en el harness.
 | `syv-md-to-html` | `SyV/.agents/skills/syv-md-to-html` |
 | `syv-personaje` | `SyV/.agents/skills/syv-personaje` |
 | `syv-reporte` | `SyV/.agents/skills/syv-reporte` |
-| `style-gallery` | `SyV/syv-image-prompts/.agents/skills/style-gallery` |
+| `style-gallery` | `SyV/syv-image-generation/.agents/skills/style-gallery` |
 | `syv-design-system-agnostic-version` | `SyV/syv-pj/.claude/skills/syv-design-system-agnostic-version` |
 | `03-estilo-literario` | `SyV/syv-frontend/syv-docs/_skills/03-estilo-literario` |
 | `04-crear-diegesis` | `SyV/syv-frontend/syv-docs/_skills/04-crear-diegesis` |
@@ -58,3 +58,40 @@ necesita el harness para ellos (basta actualizar el puntero del submódulo).
 Cada repo git monta el harness como submódulo en `.agents/harness/` y expone lo
 que usa vía symlinks relativos en `.claude/skills/` y/o `.claude/agents/`. La
 raíz SyV (no-git) usa symlink relativo directo a `syv-harness/`.
+
+## Etapa 4 — consolidación ComfyUI (2026-07-01)
+
+**Rename:** el repo antes conocido por su nombre viejo (histórico:
+`syv-image-prompts`) es ahora **`syv-image-generation`** — nombre canónico
+actual; SSOT única de imágenes/prompts/workflows generados del ecosistema
+SyV. Todas las referencias cruzadas en el harness fueron actualizadas al
+nombre nuevo (cero ocurrencias del nombre viejo fuera de este párrafo
+histórico y de cachés auto-generadas como `.markdown_vault_mcp/state.json` /
+`.obsidian/workspace.json`, que se regeneran solas).
+
+Se migraron 7 skills de ComfyUI desde el harness global (`~/.agents/skills/`,
+fuera de SyV) al harness SyV, adaptando prosa a español y removiendo
+contenido no relevante para SyV (p. ej. el `eval/` de scoring genérico de
+`comfyui-workflow-builder`, pensado para el harness global, no para acá):
+
+| Skill (harness SyV) | Origen | Nota |
+|---|---|---|
+| `comfyui` | `~/.agents/skills/comfyui` (reemplaza el stub previo, más completo: scripts `find_comfy.py`/`comfyctl` incluidos) | control de servidor + mcp-check obligatorio |
+| `comfyui-api` | `~/.agents/skills/comfyui-api` | API REST directa |
+| `comfyui-prompt-engineer` | `~/.agents/skills/comfyui-prompt-engineer` | prompting por modelo, agregada sección Z-Image Turbo |
+| `comfyui-troubleshooter` | `~/.agents/skills/comfyui-troubleshooter` | diagnóstico |
+| `comfyui-video-pipeline` | `~/.agents/skills/comfyui-video-pipeline` | Wan/FramePack/AnimateDiff |
+| `comfyui-workflow-builder` | `~/.agents/skills/comfyui-workflow-builder` | JSON de workflow; se quitó `eval/` (infra de scoring no-SyV) |
+| `kdx-comfyui-telegram` | `~/.agents/skills/kdx-comfyui-telegram` | entrega a Telegram, ahora primero entrega al inbox de `syv-image-generation` |
+
+Los 7 originales fueron **borrados** de `~/.agents/skills/` (cero copias
+duplicadas). Symlinks colgantes en `~/.hermes/skills/` y `~/.continue/skills/`
+que apuntaban a los originales también se removieron.
+
+El skill `syv-reporte` ya cumplía el pedido de "syv-report" (modelado en
+`kdx-report` — renombrado desde `kdx-reporte-html` en el harness global —,
+estética **verificada byte-a-byte contra
+`syv-design-system/astro+svelte/syv.tokens.css`** (paleta verde/celeste/crema,
+sin naranja ni Presentation Orange), español-first, autocontenido). Se
+refrescó `SKILL.md` para citar `kdx-report` (nombre actual) en vez del
+nombre viejo `kdx-reporte-html`. No se creó un duplicado.

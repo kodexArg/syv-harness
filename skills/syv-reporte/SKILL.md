@@ -5,7 +5,7 @@ description: >-
   Obsidian, bloques ```mermaid) en UN HTML autocontenido, 100% mobile-first, con
   la estética "Diseño Verde" del syv-design-system y SIEMPRE arrancando con el
   logo (principal) de Subordinación y Valor. Es la variante SyV de
-  kdx-reporte-html: más simple, plana y respetuosa del design system — sin las
+  kdx-report: más simple, plana y respetuosa del design system — sin las
   tarjetas con borde de aquella. CONVIERTE markdown→HTML en un formato fijo; NO
   escribe, resume ni investiga el contenido — el que llama provee el markdown y,
   si no hay, el skill lo pide. Usá cuando kodex pida "un reporte SyV en html",
@@ -19,7 +19,7 @@ Convierte un markdown **ya provisto** en **un** archivo `.html` autocontenido,
 mobile-first, con la identidad de **Subordinación y Valor**: warm near-black,
 verde olivo racionado, un único glow neón de fondo, Nunito + DM Mono + Saira
 Stencil One, y el **logo arriba de todo**. Es la hermana SyV de
-`kdx-reporte-html`, pero **más plana**: sin tarjetas con borde — la profundidad
+`kdx-report`, pero **más plana**: sin tarjetas con borde — la profundidad
 la dan el glow, los hairlines y la tipografía (igual que el design system).
 
 > [!important] Qué NO hace
@@ -78,7 +78,7 @@ compilar nada ni linkear hojas externas.
 - **100% mobile-first**: una columna; las tablas scrollean (`.table-scroll`), no
   rompen. Tipografía fluida con `clamp()`. Probá mentalmente a ~360px de ancho.
 - **Respetá el design system**: paleta cerrada `--syv-*`. **Sin tarjetas con
-  borde** alrededor de la prosa (esa es la diferencia con kdx-reporte-html). El
+  borde** alrededor de la prosa (esa es la diferencia con kdx-report). El
   único borde es el de `pre` (código), que viene del propio design system.
 - **Neón solo en el glow.** `#34E867` jamás como texto/fill/borde de UI. Acento
   líder = verde olivo `#7B8A4E`.

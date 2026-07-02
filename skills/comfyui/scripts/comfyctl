@@ -1,0 +1,345 @@
+#!/usr/bin/env bash
+# comfyctl - Unified control for any ComfyUI installation
+# Part of the global 'comfyui' skill.
+#
+# Usage:
+#   comfyctl find
+#   comfyctl status
+#   comfyctl start [--listen 0.0.0.0] [--port 8188] [--enable-manager] [--disable-manager-ui] [extra...]
+#   comfyctl stop
+#   comfyctl restart
+#   comfyctl mcp-check
+#   comfyctl url
+#   comfyctl logs [--tail N]
+#
+# Environment:
+#   COMFYUI_PATH  (overrides detection)
+#   COMFYUI_PORT
+#
+# The script is intentionally dependency-light (bash + curl + pgrep + python stdlib where needed).
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FINDER="$SCRIPT_DIR/find_comfy.py"
+
+# ---------- detection ----------
+detect_root() {
+    local root
+    root="$(python3 "$FINDER" --quiet 2>/dev/null || true)"
+    if [[ -z "$root" || ! -d "$root" ]]; then
+        echo "ERROR: Could not detect ComfyUI root." >&2
+        echo "Hint: export COMFYUI_PATH=/path/to/ComfyUI or cd into/near it." >&2
+        exit 2
+    fi
+    echo "$root"
+}
+
+ROOT="${COMFYUI_PATH:-}"
+if [[ -z "$ROOT" ]]; then
+    ROOT="$(detect_root)"
+fi
+export ROOT
+
+PORT="${COMFYUI_PORT:-8188}"
+if [[ -n "${COMFYUI_PORT:-}" ]]; then
+    PORT="$COMFYUI_PORT"
+fi
+
+VENV_PY="$ROOT/.venv/bin/python3"
+if [[ ! -x "$VENV_PY" ]]; then
+    VENV_PY="python3"   # fallback; may still work if packages are global or uv
+fi
+
+LOG_FILE="$ROOT/user/comfyui.log"
+PID_FILE="$ROOT/.comfyui.pid"   # best effort
+
+# ---------- helpers ----------
+is_running() {
+    # Return the best python process pid for this ROOT (not launcher shells)
+    local candidates
+    # Focus on python launching main.py
+    candidates=$(pgrep -f 'python.*main.py' 2>/dev/null || true)
+
+    local best=""
+    for pid in $candidates; do
+        local cwd exe cmdline
+        cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null || true)
+        exe=$(readlink "/proc/$pid/exe" 2>/dev/null || true)
+        cmdline=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null || true)
+
+        if [[ -n "$cwd" && "$cwd" == "$ROOT"* ]]; then
+            # Strong signals that this is the real python worker
+            if [[ "$exe" == *python* || "$cmdline" == *python*main.py* ]]; then
+                # Make sure it's not just a bash -c that mentions it
+                if [[ "$cmdline" != *bash*-c*main.py* || "$exe" == *python* ]]; then
+                    echo "$pid"
+                    return 0
+                fi
+            fi
+            # Fallback: first cwd match
+            if [[ -z "$best" ]]; then
+                best="$pid"
+            fi
+        fi
+    done
+
+    if [[ -n "$best" ]]; then
+        echo "$best"
+        return 0
+    fi
+    return 1
+}
+
+http_ok() {
+    curl -s --max-time 2 "http://127.0.0.1:${PORT}/" >/dev/null 2>&1
+}
+
+queue_status() {
+    curl -s --max-time 3 "http://127.0.0.1:${PORT}/queue" 2>/dev/null || echo '{}'
+}
+
+system_stats() {
+    curl -s --max-time 3 "http://127.0.0.1:${PORT}/system_stats" 2>/dev/null || echo '{}'
+}
+
+print_status() {
+    echo "ComfyUI root: $ROOT"
+    echo "Target port:  $PORT"
+    echo "Python:       $VENV_PY"
+
+    local pid
+    if pid=$(is_running); then
+        echo "Server:       RUNNING (pid=$pid)"
+    else
+        echo "Server:       STOPPED"
+    fi
+
+    if http_ok; then
+        echo "HTTP:         OK (http://127.0.0.1:${PORT})"
+        echo "Queue:        $(queue_status | tr -d '\n' | head -c 120)..."
+    else
+        echo "HTTP:         DOWN or not ready"
+    fi
+
+    # quick model count
+    local ckpt_dir="$ROOT/models/checkpoints"
+    if [[ -d "$ckpt_dir" ]]; then
+        local n
+        n=$(find "$ckpt_dir" -maxdepth 1 -type f \( -name '*.safetensors' -o -name '*.ckpt' \) 2>/dev/null | wc -l | tr -d ' ')
+        echo "Checkpoints:  $n in $ckpt_dir"
+    fi
+}
+
+start_server() {
+    if is_running >/dev/null; then
+        echo "Already running."
+        return 0
+    fi
+
+    local listen="127.0.0.1"
+    local extra=()
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --listen) listen="$2"; shift 2 ;;
+            --port)   PORT="$2"; shift 2 ;;
+            --enable-manager) extra+=("--enable-manager"); shift ;;
+            --disable-auto-launch) extra+=("--disable-auto-launch"); shift ;;
+            *) extra+=("$1"); shift ;;
+        esac
+    done
+
+    # sensible defaults if not supplied
+    if ! printf '%s\n' "${extra[@]}" | grep -q -- '--disable-auto-launch'; then
+        extra+=("--disable-auto-launch")
+    fi
+
+    mkdir -p "$(dirname "$LOG_FILE")"
+
+    echo "Starting ComfyUI..."
+    echo "  root:   $ROOT"
+    echo "  python: $VENV_PY"
+    echo "  listen: $listen"
+    echo "  port:   $PORT"
+    echo "  log:    $LOG_FILE"
+
+    # launch
+    (
+        cd "$ROOT"
+        nohup "$VENV_PY" main.py \
+            --listen "$listen" \
+            --port "$PORT" \
+            "${extra[@]}" \
+            >> "$LOG_FILE" 2>&1 &
+        echo $! > "$PID_FILE"
+    )
+
+    # poll for readiness (up to ~25s)
+    for i in {1..25}; do
+        if http_ok; then
+            echo "Ready: http://127.0.0.1:${PORT}"
+            return 0
+        fi
+        sleep 1
+        # also check that the process didn't die immediately
+        if ! is_running >/dev/null; then
+            echo "Process exited early. Last log lines:"
+            tail -20 "$LOG_FILE" || true
+            return 1
+        fi
+    done
+
+    echo "Started but HTTP not responding yet. Check logs:"
+    echo "  tail -f $LOG_FILE"
+}
+
+stop_server() {
+    local pids=()
+    mapfile -t pids < <(pgrep -f 'python.*main.py' 2>/dev/null || true)
+
+    local killed=0
+    for pid in "${pids[@]}"; do
+        local cwd
+        cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null || true)
+        if [[ -n "$cwd" && "$cwd" == "$ROOT"* ]]; then
+            echo "Stopping pid $pid (cwd=$cwd)"
+            kill -TERM "$pid" 2>/dev/null || true
+            killed=1
+        fi
+    done
+
+    if [[ $killed -eq 0 ]]; then
+        echo "No matching ComfyUI server process found for $ROOT"
+        return 0
+    fi
+
+    # graceful wait
+    for i in {1..8}; do
+        if ! is_running >/dev/null; then
+            echo "Stopped."
+            rm -f "$PID_FILE" || true
+            return 0
+        fi
+        sleep 0.5
+    done
+
+    # hard kill
+    for pid in "${pids[@]}"; do
+        if kill -0 "$pid" 2>/dev/null; then
+            local cwd; cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null || true)
+            if [[ "$cwd" == "$ROOT"* ]]; then
+                echo "Force killing $pid"
+                kill -KILL "$pid" 2>/dev/null || true
+            fi
+        fi
+    done
+    rm -f "$PID_FILE" || true
+}
+
+mcp_alive() {
+    echo "=== ComfyUI MCP liveness check (mandatory before using MCP tools) ==="
+    echo
+
+    echo "1. Process check (node / npx / comfyui-mcp):"
+    if pgrep -af 'comfyui-mcp/dist/index.js|node .*comfyui-mcp|npx -y comfyui-mcp' 2>/dev/null | grep -v grep || true; then
+        echo "   ^^^ MCP-related process(es) visible."
+    else
+        echo "   No obvious comfyui-mcp process found (this is normal if the host spawns it on demand)."
+    fi
+    echo
+
+    echo "2. Agent MCP tool discovery (run this from the AI agent context):"
+    cat <<'EOF'
+   Use the search_tool tool:
+     search_tool({ query: "comfyui" })
+     search_tool({ query: "generate-image" })
+     search_tool({ query: "health-check" })
+     search_tool({ query: "queue" })
+
+   Look for:
+   - tools whose server name contains "comfyui"
+   - tool names like: generate-image, generate-conditioned, health-check,
+     queue-manager, workflow-*, node-*, image-management, process-control, etc.
+   - Any tool_name containing "comfy"
+
+   If any of the above appear → MCP is ALIVE for the agent and you can call
+   use_tool with the exact tool_name returned.
+
+   Example (when you see it):
+     use_tool({ tool_name: "generate-image", tool_input: { prompt: "a cat" } })
+EOF
+    echo
+
+    echo "3. ComfyUI HTTP side (the MCP needs a running ComfyUI):"
+    if http_ok; then
+        echo "   HTTP reachable on :${PORT}"
+    else
+        echo "   HTTP not reachable — start the server first."
+    fi
+    echo
+
+    echo "To register the MCP (if tools are missing):"
+    cat <<'EOF'
+   Add to your client's MCP config (Claude Code / Grok / etc.):
+     {
+       "mcpServers": {
+         "comfyui": {
+           "command": "node",
+           "args": [
+             "/absolute/path/to/ComfyUI/node_modules/comfyui-mcp/dist/index.js",
+             "--comfyui-url", "http://127.0.0.1:8188"
+           ]
+         }
+       }
+     }
+   Or with npx (recommended for global):
+     "comfyui": { "command": "npx", "args": ["-y", "comfyui-mcp"] }
+EOF
+}
+
+logs_cmd() {
+    local n=${1:-50}
+    if [[ -f "$LOG_FILE" ]]; then
+        tail -n "$n" "$LOG_FILE"
+    else
+        echo "No log file at $LOG_FILE yet"
+    fi
+}
+
+cmd="${1:-status}"
+shift || true
+
+case "$cmd" in
+    find)
+        echo "$ROOT"
+        ;;
+    status)
+        print_status
+        ;;
+    start)
+        start_server "$@"
+        ;;
+    stop)
+        stop_server
+        ;;
+    restart)
+        stop_server || true
+        sleep 1
+        start_server "$@"
+        ;;
+    mcp-check|mcp|check-mcp)
+        mcp_alive
+        ;;
+    url|address)
+        echo "http://127.0.0.1:${PORT}"
+        if http_ok; then echo "(reachable)"; else echo "(not responding yet)"; fi
+        ;;
+    logs)
+        logs_cmd "${1:-50}"
+        ;;
+    *)
+        echo "Unknown command: $cmd"
+        echo "Supported: find | status | start | stop | restart | mcp-check | url | logs"
+        exit 1
+        ;;
+esac

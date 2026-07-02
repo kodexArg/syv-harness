@@ -42,7 +42,7 @@ Armá un archivo JSON con esta forma (o dictalo in-line y escribilo a `/tmp/styl
   "checkpoint": "zavyfantasiaxlPDXL_v20.safetensors",
   "width": 832,
   "height": 1344,
-  "output_dir": "/home/kodex/Dev/SyV/syv-image-prompts/build/style_<slug>",
+  "output_dir": "/home/kodex/Dev/SyV/syv-image-generation/build/style_<slug>",
   "options": [
     {
       "label": "Nombre visible",
@@ -63,7 +63,7 @@ Campos opcionales con defaults:
 ### 2. Ejecutar el generador
 
 ```bash
-python3 /home/kodex/Dev/SyV/syv-image-prompts/.agents/skills/style-gallery/scripts/build_gallery.py \
+python3 /home/kodex/Dev/SyV/syv-image-generation/.agents/skills/style-gallery/scripts/build_gallery.py \
     /ruta/al/spec.json
 ```
 
@@ -90,8 +90,8 @@ La URL `file://` la imprime el script en la última línea `[gallery] ...`.
 ## Ejemplo rápido
 
 ```bash
-python3 /home/kodex/Dev/SyV/syv-image-prompts/.agents/skills/style-gallery/scripts/build_gallery.py \
-    /home/kodex/Dev/SyV/syv-image-prompts/.agents/skills/style-gallery/scripts/example_spec.json \
+python3 /home/kodex/Dev/SyV/syv-image-generation/.agents/skills/style-gallery/scripts/build_gallery.py \
+    /home/kodex/Dev/SyV/syv-image-generation/.agents/skills/style-gallery/scripts/example_spec.json \
     --dry-run
 ```
 
