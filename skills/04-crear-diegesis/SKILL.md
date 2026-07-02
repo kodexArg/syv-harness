@@ -1,6 +1,6 @@
 ---
 title: Crear Diégesis
-name: crear-diegesis
+name: 04-crear-diegesis
 description: >-
   Guiá la creación iterativa de una diégesis nueva (cuento, artículo de
   worldbuilding, historia progresiva) para Subordinación y Valor (SyV) en dos

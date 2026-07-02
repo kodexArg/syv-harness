@@ -1,6 +1,6 @@
 ---
 title: Estilo Literario
-name: estilo-literario
+name: 03-estilo-literario
 description: >-
   Aplicá el Canon de Estilo Literario de Subordinación y Valor (SyV) al
   escribir o editar prosa narrativa: cuentos, crónicas, cartas, descripciones

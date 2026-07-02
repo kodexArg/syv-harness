@@ -1,5 +1,5 @@
 ---
-name: syv-verde-design
+name: syv-design-system-x
 description: >-
   Implementá interfaces y assets con "Diseño Verde" — el sistema de diseño
   productivo de Subordinación y Valor (SyV), con tokens CSS, tipografía,

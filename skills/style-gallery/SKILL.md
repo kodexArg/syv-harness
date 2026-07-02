@@ -8,7 +8,7 @@ description: >-
   retrato", "explorar estilos", "style gallery". Produce cards numeradas con
   label, descripción, prompt completo y footer con negativo/sampler
   compartidos. NO genera un personaje/ficha completa (usá
-  `syv-character-prompt` para eso) ni carga la identidad visual de SyV en
+  `syv-personaje` para eso) ni carga la identidad visual de SyV en
   contexto (usá `syv-design-system-agnostic-version` primero si necesitás
   paleta/mood antes de armar los `style_clause`).
 triggers:

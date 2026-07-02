@@ -121,15 +121,11 @@ hizo en esta pasada (fuera de alcance de "layout cleanup").
 (scaffold `projects/{project}/` fantasma, reemplazado por la convención real
 `syv-image-generation/`).
 
-**Dejados en `SyV/.agents/skills/` pendientes de decisión de kodex** (NO
-migrados, NO borrados — el doc de divergencia pide confirmación antes de
-tocarlos): `comfyui-lora-training` (¿sigue vigente el entrenamiento LoRA de
-personaje tras la migración a Z-Image Turbo?), `video-publisher` (depende de
-otros skills — `youtube-uploader`, etc. — no auditados en este pase; hay que
-confirmar que existen antes de migrar). `.agents/skills/` en la raíz de SyV
-por lo tanto **sigue existiendo**, con solo estos 2 directorios, como carpeta
-de cuarentena explícita — no es el layout estándar final hasta que kodex
-resuelva ambos casos.
+**Cuarentena resuelta (2026-07-01): eliminación por orden explícita de kodex.**
+`comfyui-lora-training` y `video-publisher` fueron borrados directamente de
+`SyV/.agents/skills/` (sin migrar) — kodex confirmó que no ameritaban
+conservarse. `.agents/skills/` quedó vacío y también se eliminó; solo persiste
+`.agents/mcp_config.json` en la raíz de SyV.
 
 **Conflicto no resuelto (fuera de mi scope, solo reportado)**: el doc de
 divergencia recomendaba injertos de contenido en los 3 skills "merge"
