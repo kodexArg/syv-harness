@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+- group: syv-highlight-marks
+  priority: high
+  commit: 6df6868
+  changes:
+    - refactor(commands): /syv-obsidian-highlight renombrado a /syv-highlight-marks; generalizado a cualquier <mark> (hex desconocido → paleta más cercana, mark pelado → severidad media, {nota} manda); motor renombrado en syv-docs/_tools (commit 0d29370 de syv-docs, ya pusheado allá)
+
+- group: integrity-fix
+  priority: high
+  commit: add26a5
+  changes:
+    - fix(skills): name==dir reconciliado en 03-estilo-literario, 04-crear-diegesis, syv-design-system-x; dir syv-character-prompt renombrado a syv-personaje (+ cross-refs)
+    - feat(scripts): check_harness_integrity.py — gate determinista (name/dir, YAML, descriptions, referencias, MANIFEST↔fs, agents sin fable), selftest + run real exit 0; 4 referencias colgantes resueltas con stubs explícitos
+    - chore: cuarentena eliminada por orden de kodex (comfyui-lora-training, video-publisher); SyV/.agents/skills removido; MANIFEST Etapa 5 actualizado
+
 - group: harness-modernization-agents
   priority: high
   commit: 3688508
