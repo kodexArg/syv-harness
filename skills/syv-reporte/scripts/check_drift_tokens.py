@@ -9,7 +9,7 @@ declara.
 Uso:
     python3 check_drift_tokens.py
         [--template PATH ...]   (default: templates/report.html del skill)
-        [--ssot PATH]           (default: ~/Dev/SyV/syv-design-system/astro+svelte/syv.tokens.css)
+        [--ssot PATH]           (default: ~/SyV/syv-design-system/astro+svelte/syv.tokens.css)
         [--selftest]            corre fixtures embebidos (pass + fail) y sale
 
 Exit codes:

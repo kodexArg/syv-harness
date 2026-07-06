@@ -2,7 +2,7 @@
   "title": "SyV · 2 estilos de ejemplo",
   "subject": ", a weathered 45 year old man, veteran sergeant of the Confederacion Argentina theocratic army, broad shoulders, square jaw, short grey stubble, a scar through one eyebrow, solemn weary eyes, olive drab green high-collar military uniform with celeste blue trim, a small brass crucifix at the throat, grim dystopian military theocracy, solemn dignified bust portrait",
   "negative": "score_6, score_5, score_4, photorealistic, photograph, 3d render, blurry, soft focus, multiple people, crowd, duplicate, inset, second face, thumbnail, text, letters, words, signature, watermark, logo, deformed face, mutated hands, extra fingers",
-  "output_dir": "/home/kodex/Dev/SyV/syv-image-generation/build/style_example",
+  "output_dir": "/home/kodex/SyV/syv-image-generation/build/style_example",
   "options": [
     {
       "label": "Óleo CRPG 2000s",

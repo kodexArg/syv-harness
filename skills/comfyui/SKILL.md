@@ -25,16 +25,16 @@ directory**, sin asumir rutas fijas.
   todavía (funcionalidad completa vía HTTP + scripts).
 - **SSOT de salida en el ecosistema SyV:** imágenes, prompts y workflows
   generados para *Subordinación y Valor* viven SIEMPRE en
-  `~/Dev/SyV/syv-image-generation/` (ver su `AGENTS.md`). Este skill controla
+  `~/SyV/syv-image-generation/` (ver su `AGENTS.md`). Este skill controla
   el **servidor**; no decide dónde se guardan los artefactos SyV.
 
 ## 1. Localizar el root de ComfyUI (siempre primero)
 
 ```bash
 # Desde el skill
-python3 ~/Dev/SyV/syv-harness/skills/comfyui/scripts/find_comfy.py --json
+python3 ~/SyV/syv-harness/skills/comfyui/scripts/find_comfy.py --json
 # o el wrapper cómodo
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl find
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl find
 ```
 
 Orden de detección (sin hardcodear):
@@ -54,22 +54,22 @@ Usá el script de control (es la única fuente de verdad de este skill):
 
 ```bash
 # Estado completo (proceso + HTTP + cola + cantidad de modelos)
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl status
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl status
 
 # Arrancar (defaults sensatos + sin auto-launch de browser)
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl start --listen 0.0.0.0 --port 8188 --enable-manager
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl start --listen 0.0.0.0 --port 8188 --enable-manager
 
 # O con args extra pasados a main.py
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl start -- --highvram
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl start -- --highvram
 
 # Parar (TERM gracioso, luego KILL; solo procesos cuyo cwd matchea el root)
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl stop
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl stop
 
 # Reiniciar
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl restart
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl restart
 
 # Solo la URL
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl url
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl url
 ```
 
 **Flags recomendados al arrancar** (el script ya agrega `--disable-auto-launch`):
@@ -93,7 +93,7 @@ Antes de hacer `search_tool({query: "..."})` buscando tools de comfy **o**
 `use_tool`, tenés que ejecutar y reportar el chequeo de vida del MCP.
 
 ```bash
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl mcp-check
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl mcp-check
 ```
 
 Qué cubre:

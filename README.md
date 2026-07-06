@@ -5,7 +5,7 @@ Harness **privado** de skills y subagents compartidos del organizador **SyV**.
 Fuente única (SSOT) de todos los skills y agentes de los proyectos internos de
 SyV. Pensado para compartir **hacia adentro** de SyV únicamente — nunca se
 expone al harness global de la máquina (`~/.agents/skills`) ni a otros
-proyectos fuera de `~/Dev/SyV`.
+proyectos fuera de `~/SyV`.
 
 ## Estructura
 
@@ -22,15 +22,15 @@ syv-harness/
 
 El harness es la **fuente real** (git-tracked) pero ya **no se monta por
 proyecto** vía submódulo. El **único punto de montaje** es la raíz
-`~/Dev/SyV/.claude`, que expone todo el harness con tres symlinks de carpeta:
+`~/SyV/.claude`, que expone todo el harness con tres symlinks de carpeta:
 
 ```
-~/Dev/SyV/.claude/skills   -> ../syv-harness/skills
-~/Dev/SyV/.claude/agents   -> ../syv-harness/agents
-~/Dev/SyV/.claude/commands -> ../syv-harness/commands
+~/SyV/.claude/skills   -> ../syv-harness/skills
+~/SyV/.claude/agents   -> ../syv-harness/agents
+~/SyV/.claude/commands -> ../syv-harness/commands
 ```
 
-Se trabaja **desde la raíz** `~/Dev/SyV/`: ahí están disponibles todos los
+Se trabaja **desde la raíz** `~/SyV/`: ahí están disponibles todos los
 skills/agents/commands de todos los sub-proyectos. Los sub-repos ya **no** llevan
 `.agents/harness` ni `.claude/skills` propios. Lo único que conservan bajo
 `.claude/` es lo que les pertenece: `rules/` (ADRs, nunca consolidados),

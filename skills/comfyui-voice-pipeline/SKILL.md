@@ -105,7 +105,7 @@ VOICE REQUEST
 ## Perfil de voz por personaje SyV
 
 No existe un contrato `projects/{project}/characters/{name}/profile.yaml` —
-ese scaffold no está materializado en `~/Dev/SyV`. Para un personaje SyV con
+ese scaffold no está materializado en `~/SyV`. Para un personaje SyV con
 ficha en `syv-pj/resources/personajes/<slug>.md`, agregar los settings de
 voz directamente en esa ficha (o en una nota anexa si el frontmatter del
 schema no lo contempla — ver `syv-pj-hoja-de-personaje-schema` antes de
@@ -251,7 +251,7 @@ Time: ~15 minutes. Quality: Premium.
 ## Entrega en SyV
 
 Igual que `comfyui-video-pipeline`: si el audio/video final es de un
-personaje SyV, entregar en `~/Dev/SyV/syv-image-generation/prompts/inbox/
+personaje SyV, entregar en `~/SyV/syv-image-generation/prompts/inbox/
 <slug>/` (junto al `entry.md`), y recién después mandar por Telegram vía
 `kdx-send-to-telegram`.
 

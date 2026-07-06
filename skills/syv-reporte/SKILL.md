@@ -111,7 +111,7 @@ python3 scripts/check_drift_tokens.py
 ```
 
 Compara los `--syv-*` inlineados en `templates/report.html` contra el SSOT
-(`~/Dev/SyV/syv-design-system/astro+svelte/syv.tokens.css`) y deben ser
+(`~/SyV/syv-design-system/astro+svelte/syv.tokens.css`) y deben ser
 **byte-idénticos** (tras normalizar espacios). **Exit 1 bloquea la entrega**:
 imprime el diff token por token (nombre · valor template · valor SSOT) más los
 tokens presentes en un solo lado. Si falla, **no toques los valores vos** —

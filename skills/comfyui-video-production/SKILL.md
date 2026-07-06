@@ -302,12 +302,12 @@ logs/
 ## Estructura de directorio (adaptada a SyV)
 
 El scaffold original (`project_name/00_keyframes/`, `manifest.json`, etc.)
-no existe en `~/Dev/SyV` — es un contrato genérico de Family A nunca
+no existe en `~/SyV` — es un contrato genérico de Family A nunca
 materializado. Para producciones SyV, la convención real es la de
 `syv-image-generation/`:
 
 ```
-~/Dev/SyV/syv-image-generation/prompts/inbox/<slug-o-proyecto>/
+~/SyV/syv-image-generation/prompts/inbox/<slug-o-proyecto>/
 ├── keyframes/       # imágenes fuente (si es multi-shot)
 ├── clips/           # clips animados individuales
 ├── preview.mp4      # entrega final (equivalente a "04_final")

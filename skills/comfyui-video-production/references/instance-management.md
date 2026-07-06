@@ -3,7 +3,7 @@
 Robust management of ComfyUI instances with health monitoring, auto-restart, and multi-instance orchestration.
 
 > **Nota SyV**: para una sola instancia, usá siempre `comfyctl` del skill
-> `comfyui` (`~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl`) — ya
+> `comfyui` (`~/SyV/syv-harness/skills/comfyui/scripts/comfyctl`) — ya
 > resuelve detección de root, arranque con polling condicionado, stop/restart
 > seguros y `mcp-check`. Lo que sigue acá es referencia para escenarios
 > multi-instancia (poco comunes en SyV hoy) o material migrado de Family A no

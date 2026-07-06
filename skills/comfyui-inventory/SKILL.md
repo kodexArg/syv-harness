@@ -47,7 +47,7 @@ Usar `comfyctl find` (skill `comfyui`) para obtener el root real detectado
 dinámicamente — **nunca** hardcodear una ruta. Con el root en mano:
 
 ```bash
-ROOT="$(~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl find)"
+ROOT="$(~/SyV/syv-harness/skills/comfyui/scripts/comfyctl find)"
 find "$ROOT/models/checkpoints" -maxdepth 1 -name '*.safetensors' -o -name '*.ckpt'
 find "$ROOT/models/loras" -maxdepth 1 -name '*.safetensors'
 find "$ROOT/models/vae" -maxdepth 1 \( -name '*.safetensors' -o -name '*.pt' \)

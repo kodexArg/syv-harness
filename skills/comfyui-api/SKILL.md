@@ -21,9 +21,9 @@ recuperar resultados.
 ## Script determinista (preferido sobre curl manual)
 
 ```bash
-python3 ~/Dev/SyV/syv-harness/skills/comfyui-api/scripts/run_workflow.py \
+python3 ~/SyV/syv-harness/skills/comfyui-api/scripts/run_workflow.py \
   WORKFLOW.json --url http://127.0.0.1:8188 --timeout 900 --interval 5 \
-  --out-dir ~/Dev/SyV/syv-image-generation/prompts/inbox/<slug>/
+  --out-dir ~/SyV/syv-image-generation/prompts/inbox/<slug>/
 ```
 
 Hace las 4 cosas en un solo paso: health-check, `POST /prompt`, loop de
@@ -103,5 +103,5 @@ curl -X POST http://127.0.0.1:8188/free -H "Content-Type: application/json" -d '
 ## Dónde entregar en SyV
 
 Para generación de personajes SyV, la imagen final va a
-`~/Dev/SyV/syv-image-generation/prompts/inbox/<slug>/preview.png` — este
+`~/SyV/syv-image-generation/prompts/inbox/<slug>/preview.png` — este
 skill solo cubre el transporte HTTP, no la entrega.

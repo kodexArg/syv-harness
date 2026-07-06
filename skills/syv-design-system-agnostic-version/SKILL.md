@@ -23,8 +23,8 @@ rules, expressed in plain language with hex codes, so any target (CSS, Dart,
 ComfyUI positive prompt, pixel art direction, HTML, Figma, Godot) can consume
 them without translation noise.
 
-**SSOT:** `~/Dev/SyV/syv-design-system/tokens/syv.tokens.json` (DTCG) and
-`~/Dev/SyV/syv-design-system/INDEX.md`. Read those files for the authoritative
+**SSOT:** `~/SyV/syv-design-system/tokens/syv.tokens.json` (DTCG) and
+`~/SyV/syv-design-system/INDEX.md`. Read those files for the authoritative
 values. This skill is a pre-digested summary that travels in context — never
 the place to hand-edit token values.
 
@@ -162,7 +162,7 @@ All rules are about *role*, not about syntax. Translate to your target language.
   crowning **two sergeant chevrons**:
   - Chevron 1: `28,51 48,65 68,51` (stroke-width 8, rounded)
   - Chevron 2: `28,63 48,77 68,63` (stroke-width 8, rounded)
-- Canonical SVG: `~/Dev/SyV/syv-design-system/assets/logo/syv-mark.svg`
+- Canonical SVG: `~/SyV/syv-design-system/assets/logo/syv-mark.svg`
 
 **Variants (recolor only — geometry never changes):**
 | Variant | Colors |
@@ -234,7 +234,7 @@ The mock personaje used in the pixel art workflow was:
     olive-drab military cap and high collar, perpetual cold rain
 
 For new mocks, read the live personajes from the API or from
-`~/Dev/SyV/syv-pj/resources/` and build the prompt following §7.
+`~/SyV/syv-pj/resources/` and build the prompt following §7.
 Map faction from identidad.tags `faccion/*` → §3 color key.
 
 ---
@@ -242,10 +242,10 @@ Map faction from identidad.tags `faccion/*` → §3 color key.
 ## 9 — How to Use This Skill
 
 **For CSS/web:** translate §2 values to `--syv-*` custom properties. See
-`~/Dev/SyV/syv-design-system/astro+svelte/syv.tokens.css` for the generated file.
+`~/SyV/syv-design-system/astro+svelte/syv.tokens.css` for the generated file.
 
 **For Flutter/Dart:** use `SyvColors.*` constants from
-`~/Dev/SyV/syv-design-system/flutter/syv_tokens.dart`.
+`~/SyV/syv-design-system/flutter/syv_tokens.dart`.
 
 **For ComfyUI prompts:** follow §7 directly. No translation needed — use hex
 values and descriptive English/Spanish in the prompt text.

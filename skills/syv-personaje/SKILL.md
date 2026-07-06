@@ -28,10 +28,10 @@ Este skill implementa un **nuevo flujo de trabajo** para producir personajes jug
 
 ## Requisitos / herramientas que usa este skill
 
-- Python + el código de `Dev/SyV/syv-pj-api` y `syv-pj` (catálogos en vendor o resources).
+- Python + el código de `SyV/syv-pj-api` y `syv-pj` (catálogos en vendor o resources).
 - Acceso a `syv-docs/` vía MCP `markdown-vault-syv` (SSOT primaria) para lore.
 - ComfyUI skill (`syv-harness/skills/comfyui` o `comfyctl`).
-- Workflow de retrato de `Dev/SyV/syv-image-generation/workflows/` (o uno compatible).
+- Workflow de retrato de `SyV/syv-image-generation/workflows/` (o uno compatible).
 - kdx-report (o syv-reporte para estética SyV "Diseño Verde/Naranja").
 - chrome-devtools MCP para abrir el HTML en el navegador controlado.
 - Opcional: cuenta HF/Civitai para bajar modelos extra si se quiere.
@@ -59,7 +59,7 @@ Este skill implementa un **nuevo flujo de trabajo** para producir personajes jug
 Ejecuta el helper:
 
 ```bash
-python3 Dev/SyV/.agents/skills/syv-personaje/scripts/generate_base_character.py \
+python3 SyV/.agents/skills/syv-personaje/scripts/generate_base_character.py \
   --faccion ejercito_rojo \
   --semilla <opcional>
 ```
@@ -81,10 +81,10 @@ Guarda el JSON como `base.json`.
 
 - Lee el base.
 - Lee lore relevante:
-  - Facción: `Dev/SyV/syv-docs/1_trasfondo/facciones/`
+  - Facción: `SyV/syv-docs/1_trasfondo/facciones/`
   - Subfacción / especialidad si aplica.
   - Ciudad/barrio si aparece (ej. Dársena).
-  - Ejemplos de prosa: `Dev/SyV/syv-docs/3_personajes/` y `4_diegesis/relatos/`.
+  - Ejemplos de prosa: `SyV/syv-docs/3_personajes/` y `4_diegesis/relatos/`.
 - Escribe `historia` (300-700 palabras) en primera o tercera persona, en el tono de los secundarios/principales (seco, poético, cargado de detalles sensoriales y subordinación/valor).
 - Completa o corrige:
   - Nombre completo + sobrenombre si corresponde.
@@ -108,9 +108,9 @@ Guarda `prompt.txt` (positivo + negativo) + `generation.json` (workflow usado, s
 ### 4. Generar la imagen con ComfyUI
 
 1. Asegúrate que ComfyUI esté arriba (skill comfyui):
-   `~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl start -- --lowvram --force-fp16`
+   `~/SyV/syv-harness/skills/comfyui/scripts/comfyctl start -- --lowvram --force-fp16`
 
-2. Carga un workflow de retrato (ej. `Dev/SyV/syv-image-generation/workflows/syv_pixel_art_portrait.json` o uno realista compatible; ajusta para low VRAM).
+2. Carga un workflow de retrato (ej. `SyV/syv-image-generation/workflows/syv_pixel_art_portrait.json` o uno realista compatible; ajusta para low VRAM).
 
 3. Pega el prompt positivo/negativo.
 4. Fija resolución (832x1344 o similar), sampler (dpmpp o euler), steps 20-30, cfg 5-7, seed del generation.json.

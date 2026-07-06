@@ -35,7 +35,7 @@ primera frase — no una fórmula reutilizable.
 
 ### Paso 1 — Leer todo lo que existe del personaje
 
-1. `~/Dev/SyV/syv-pj/resources/personajes/<slug>.md` — campos duros
+1. `~/SyV/syv-pj/resources/personajes/<slug>.md` — campos duros
    (genero, edad, atributos, faccion, equipo, apariencia) + la prosa corta.
 2. Si el `slug` referencia canon (`Ficha SyV-pj basada en el canon [[...]]`),
    leer también ese documento en `syv-docs` vía `mcp__markdown-vault-syv__read`
@@ -80,7 +80,7 @@ que:
 ### Paso 3 — Generar
 
 ```bash
-cd ~/Dev/SyV/syv-image-generation
+cd ~/SyV/syv-image-generation
 python3 scripts/sheet_to_comfy.py <slug> "<párrafo completo>" --timestamp <YYYYMMDD-HHMMSS>
 ```
 
@@ -110,5 +110,5 @@ Uno por uno si kodex pide una serie (nunca un batch dump), vía el skill
 - ComfyUI corriendo (`comfyctl status` / `comfyctl start`).
 - Los 3 LoRA slider en `~/ComfyUI/models/loras/`: `ZIT-age-slider.safetensors`,
   `ZIT-skinny-fat-slider.safetensors`, `ZIT-hulking-muscular-slider.safetensors`.
-- `~/Dev/SyV/syv-pj/resources/personajes/<slug>.md` debe existir (crear la
+- `~/SyV/syv-pj/resources/personajes/<slug>.md` debe existir (crear la
   ficha primero si el personaje solo vive en `syv-docs` — ver `syv-personajes`).

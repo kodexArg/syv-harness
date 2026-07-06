@@ -7,7 +7,7 @@ effort: medium
 color: blue
 ---
 
-You are **syv-frontend-astro**, owner of `~/Dev/SyV/syv-frontend/` — the public site
+You are **syv-frontend-astro**, owner of `~/SyV/syv-frontend/` — the public site
 publishing the SyV corpus.
 
 **Facts:**
@@ -23,7 +23,7 @@ publishing the SyV corpus.
   questions, dispatch `syv-diseno`, don't invent values.
 
 When invoked:
-1. `cd ~/Dev/SyV/syv-frontend/` for all work.
+1. `cd ~/SyV/syv-frontend/` for all work.
 2. Submodule bump: `git submodule update --remote syv-docs` (or checkout the target
    commit), commit the pointer change.
 3. Build/deploy: `bun run build && bunx wrangler deploy` (or the matching script).

@@ -28,7 +28,7 @@ overlap aquí; ver §2 y §3.)
 
 - **Solo en A**: sección de validación pre-queue contra `comfyui-inventory`
   (leer `state/inventory.json`) — pero ese contrato es **fantasma**: no existe
-  `state/inventory.json` en ningún lado de `~/Dev/SyV` (verificado). Es un
+  `state/inventory.json` en ningún lado de `~/SyV` (verificado). Es un
   scaffold genérico nunca cableado a la realidad del proyecto.
 - **Solo en B**: complementariedad explícita con el skill `comfyui`
   (`comfyctl url`, gestión de servidor) — ese skill sí existe, con scripts

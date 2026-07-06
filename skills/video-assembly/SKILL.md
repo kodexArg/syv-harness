@@ -28,7 +28,7 @@ cubre el 90% de los casos SyV.
 
 Para: subtítulos animados, motion graphics complejos, templates React. Solo
 si existe el skill `remotion-best-practices` en este harness — no asumirlo
-disponible sin confirmarlo primero (`find ~/Dev/SyV/syv-harness/skills -maxdepth 1 -iname 'remotion*'`).
+disponible sin confirmarlo primero (`find ~/SyV/syv-harness/skills -maxdepth 1 -iname 'remotion*'`).
 Si no existe, quedarse en modo FFmpeg.
 
 ## FFmpeg Operations
@@ -199,7 +199,7 @@ Before marking assembly as complete:
 ## Entrega en SyV
 
 Igual convención que `comfyui-video-pipeline`: si el video final es de un
-personaje/proyecto SyV, entregar en `~/Dev/SyV/syv-image-generation/prompts/
+personaje/proyecto SyV, entregar en `~/SyV/syv-image-generation/prompts/
 inbox/<slug>/` (adaptar `preview.png` → `preview.mp4`, con `entry.md`),
 recién después mandar por Telegram vía `kdx-send-to-telegram`.
 

@@ -12,8 +12,8 @@ salida) y mandar resultados a Telegram.
 ## 1. Verificar ComfyUI y el MCP
 
 ```bash
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl status
-~/Dev/SyV/syv-harness/skills/comfyui/scripts/comfyctl mcp-check   # obligatorio antes de tools MCP
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl status
+~/SyV/syv-harness/skills/comfyui/scripts/comfyctl mcp-check   # obligatorio antes de tools MCP
 ```
 
 ## 2. Cargar y preparar el workflow
@@ -54,7 +54,7 @@ directo desde `syv-image-generation/workflows/`.
 ## 5. Entregar
 
 **Si es un personaje/imagen SyV**: primero copiar a
-`~/Dev/SyV/syv-image-generation/prompts/inbox/<slug>/preview.png` (SSOT de
+`~/SyV/syv-image-generation/prompts/inbox/<slug>/preview.png` (SSOT de
 imágenes) con `entry.md` (ver AGENTS.md del repo) — recién después mandar a
 Telegram.
 
