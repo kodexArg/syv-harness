@@ -2,13 +2,15 @@
 
 Origen de cada artefacto consolidado en el harness.
 
-> **Estado: migración completa.** Las Etapas 1–3 están ejecutadas y pusheadas.
-> Cada proyecto consume el harness vía submódulo `.agents/harness/` + symlinks en
-> `.claude/`; los originales fueron removidos de los proyectos y los repos están
-> tagueados `harness-migration`. Esta tabla queda como registro histórico de
-> dónde vino cada skill/agente. Pendiente solo la Etapa 4 (mejora continua).
+> **Estado: archivo histórico, repo sin mantenimiento.** Las Etapas 1–6 se
+> ejecutaron en el monorepo local de SyV (`~/SyV/`), cuyos subproyectos no se
+> publican todos; las rutas de origen de abajo (`SyV/...`, `~/.agents/skills/...`)
+> describen ese entorno y no existen en este repo. Esta tabla queda como
+> registro de dónde vino cada skill/agente. El gate
+> `python3 scripts/check_harness_integrity.py` valida la sincronía entre esta
+> lista y `skills/`.
 
-## Skills (19) → `skills/<name>/`
+## Skills (35 en disco) → `skills/<name>/`
 
 | Skill | Origen |
 |---|---|
@@ -31,15 +33,18 @@ Origen de cada artefacto consolidado en el harness.
 | `flutter-setup-declarative-routing` | `SyV/syv-pj-flutter/.agents/skills/` |
 | `flutter-setup-localization` | `SyV/syv-pj-flutter/.agents/skills/` |
 | `flutter-use-http-package` | `SyV/syv-pj-flutter/.agents/skills/` |
+| `maplibre-tile-sources` | agregado después de la consolidación (referencia MapLibre GL JS) |
+| `maplibre-pmtiles-patterns` | agregado después de la consolidación (referencia MapLibre GL JS) |
+| `maplibre-mapbox-migration` | agregado después de la consolidación (referencia MapLibre GL JS) |
 
 **Nota:** `syv-design-system-agnostic-version` existe también en
 `SyV/syv-pj-api/vendor/syv-pj/` — pero eso es un **submódulo git** (`kodexArg/syv-pj`),
 NO una copia manual. NO se consolidó desde ahí ni se tocó ese submódulo.
 
-## Subagents (17) → `agents/<name>.md`
+## Subagents (24 en disco) → `agents/<name>.md`
 
 Fuente canónica única: `syv-docs/.claude/agents/` (repo `syv-docs.git`, el SSOT
-del universo). Los 17 son byte-idénticos a syv-docs standalone.
+del universo). Los 17 originales son byte-idénticos a syv-docs standalone.
 
 La "divergencia" detectada en Etapa 1 entre `syv-docs` y
 `syv-frontend/syv-docs/.claude/agents/` **NO era un conflicto de dos fuentes**:
@@ -159,3 +164,8 @@ vivas encontradas para lo borrado.
 
 **Conflictos/dudas — ninguno.** Todos los candidatos tuvieron evidencia
 concluyente (grep vacío + diff de contenido); nada quedó en zona gris.
+
+Posteriormente se sumaron los teammates `syv-comfy`, `syv-diseno`,
+`syv-frontend`, `syv-frontend-astro`, `syv-frontend-flutter` (ver `CHANGELOG.md`,
+grupo `agent-team-syv`), `syv-resolver` y `syv-triage`, además de los
+especialistas `syv-canon-*`, `syv-juez-*`, `syv-scout-*`, `syv-narrativa-prosa`.
