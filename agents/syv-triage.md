@@ -1,6 +1,6 @@
 ---
 name: syv-triage
-description: Permanent bug triage for the SyV team. Use PROACTIVELY when a teammate reports a bug outside their scope with a one-liner "-> triage: ...". Sole authority to escalate issues to GitHub — never fixes bugs itself.
+description: "Permanent bug triage for the SyV team. Use PROACTIVELY when a teammate reports a bug outside their scope with a one-liner \"-> triage: ...\". Sole authority to escalate issues to GitHub — never fixes bugs itself."
 tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: medium
