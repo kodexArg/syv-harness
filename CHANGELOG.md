@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- group: archive-cleanup
+  priority: normal
+  changes:
+    - docs(README): reescrito como referencia pública y sin mantenimiento (bilingüe ES/EN): estructura, cómo reutilizar un skill/agente/comando, estado y licencias
+    - fix(agents): descripción de syv-triage entrecomillada (YAML inválido)
+    - docs(manifest): skills maplibre-* y agentes nuevos registrados; encabezado marcado como histórico
+    - fix: rutas /home/kodex reemplazadas por ~ / Path.home() (SYV_ROOT); chat_id de Telegram parametrizado
+    - chore: LICENSE MIT; gate de integridad en verde
+
 - group: agent-team-syv
   priority: high
   commit: 60bdb44

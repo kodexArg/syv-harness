@@ -1,40 +1,60 @@
 # syv-harness
 
-Harness **privado** de skills y subagents compartidos del organizador **SyV**.
+> **EN** — A public, **unmaintained reference harness** of Claude Code skills, subagents and slash-commands built for the *SyV organizer* ("Subordinación y Valor", the author's tabletop/strategy game universe). Archived: read it, copy from it, fork it — no support, no updates.
+>
+> **ES** — Un **harness de referencia público y sin mantenimiento**: skills, subagentes y slash-commands de Claude Code del *organizador SyV* ("Subordinación y Valor", el universo de juego de mesa/estrategia del autor). Archivado: se puede leer, copiar o forkear; sin soporte ni actualizaciones.
 
-Fuente única (SSOT) de todos los skills y agentes de los proyectos internos de
-SyV. Pensado para compartir **hacia adentro** de SyV únicamente — nunca se
-expone al harness global de la máquina (`~/.agents/skills`) ni a otros
-proyectos fuera de `~/SyV`.
+## Estado / Status
 
-## Estructura
+- **Archivado, sin mantenimiento.** / **Archived, not maintained.** El autor ya no lo usa; el último trabajo fue la etapa 6 (limpieza) más los skills MapLibre y los agentes `syv-resolver`/`syv-triage`. La "Etapa 4 — mejora continua de agentes" quedó pendiente y no se retomará.
+- **Contenido en español.** El español es el idioma canónico de SyV; prompts, descripciones y doctrina están en español (a veces mezclados con inglés técnico). Spanish is the canonical language of SyV, so most prompts are in Spanish.
+- **Asume el entorno del autor.** Las rutas (`~/SyV/...`), los MCP (`markdown-vault-syv`, `codebase-memory-mcp`) y los repos hermanos (`syv-docs`, `syv-image-generation`, `syv-pj`, …) pertenecen a ese entorno. Hay que adaptarlos antes de reutilizar nada. / It assumes the author's environment (paths, MCP servers, sibling repos); adapt before reusing.
+- **Licencia / License:** MIT para el contenido original (ver [`LICENSE`](LICENSE)). Los skills `flutter-*`, `maplibre-*` y parte de `comfyui-*` provienen de material de terceros cuya licencia no se verificó; revisá su origen antes de redistribuirlos. / MIT for original content; the `flutter-*`, `maplibre-*` and some `comfyui-*` skills derive from third-party material whose license was not verified.
+
+## Estructura / Layout
 
 ```
 syv-harness/
-├── skills/              19 skills consolidados (nombre plano, sin colisión)
-├── agents/              17 subagents canónicos (divergentes ya fusionados)
-├── commands/            4 slash-commands (goal, syv-orchestrator, syv-kodex-style, syv-highlight-marks)
-├── MANIFEST.md          origen de cada artefacto
-└── README.md
+├── skills/      35 skills, un directorio cada uno con SKILL.md (name == nombre del directorio)
+├── agents/      24 subagentes (un .md cada uno, con frontmatter name/description/tools/model)
+├── commands/    4 slash-commands: goal, syv-orchestrator, syv-kodex-style, syv-highlight-marks
+├── scripts/     check_harness_integrity.py — gate determinista del repo
+├── docs/        decisiones y notas (divergencia ComfyUI, perfil de hardware)
+├── MANIFEST.md  de dónde vino cada artefacto (registro histórico)
+├── CHANGELOG.md bitácora por grupos de cambios
+└── LICENSE
 ```
 
-## Modelo de montaje — PATH ÚNICO en la raíz de SyV
+Familias de skills / skill families:
 
-El harness es la **fuente real** (git-tracked) pero ya **no se monta por
-proyecto** vía submódulo. El **único punto de montaje** es la raíz
-`~/SyV/.claude`, que expone todo el harness con tres symlinks de carpeta:
+- **Canon y escritura:** `03-estilo-literario`, `04-crear-diegesis`, `syv-personaje`, `syv-md-to-html`, `syv-reporte`.
+- **Diseño:** `syv-design-system-x` ("Diseño Verde"), `syv-design-system-agnostic-version`, `style-gallery`.
+- **ComfyUI (imagen, video, voz):** `comfyui`, `comfyui-api`, `comfyui-*`, `video-assembly`, `kdx-comfyui-telegram`.
+- **Flutter:** `flutter-*` (tests, layout, routing, localización, HTTP, serialización, arquitectura).
+- **Mapas:** `maplibre-tile-sources`, `maplibre-pmtiles-patterns`, `maplibre-mapbox-migration`.
 
+Agentes / agents: `syv-canon*` (guardianes del canon y especialistas por tema), `syv-narrativa*`, `syv-personajes`, `syv-juez-*` (auditoría), `syv-scout*` (lectura read-only, haiku), `syv-comfy`, `syv-diseno`, `syv-frontend*`, `syv-prompt-fixer`, `syv-resolver`, `syv-triage`.
+
+## Cómo reutilizar / How to reuse
+
+Claude Code descubre skills, agentes y comandos por convención de carpetas. No hay nada que instalar: se copia lo que sirva.
+
+```bash
+git clone https://github.com/kodexArg/syv-harness.git
+mkdir -p ~/.claude/skills ~/.claude/agents ~/.claude/commands
+
+cp -r syv-harness/skills/style-gallery   ~/.claude/skills/     # un skill (carpeta entera)
+cp    syv-harness/agents/syv-scout.md    ~/.claude/agents/     # un subagente
+cp    syv-harness/commands/goal.md       ~/.claude/commands/   # un comando
 ```
-~/SyV/.claude/skills   -> ../syv-harness/skills
-~/SyV/.claude/agents   -> ../syv-harness/agents
-~/SyV/.claude/commands -> ../syv-harness/commands
-```
 
-Se trabaja **desde la raíz** `~/SyV/`: ahí están disponibles todos los
-skills/agents/commands de todos los sub-proyectos. Los sub-repos ya **no** llevan
-`.agents/harness` ni `.claude/skills` propios. Lo único que conservan bajo
-`.claude/` es lo que les pertenece: `rules/` (ADRs, nunca consolidados),
-`settings*.json` y locks/worktrees locales.
+Para uso por proyecto, copiá a `<repo>/.claude/{skills,agents,commands}/` en vez de al home. Después:
+
+1. Abrí el `SKILL.md` / `.md` y reemplazá lo específico de SyV: rutas, nombres de MCP, repos hermanos, idioma.
+2. Revisá el frontmatter: `name` (igual al nombre del directorio en skills) y `description` (es lo que decide cuándo se dispara). Los agentes además declaran `tools` y `model`.
+3. Corré el gate sobre tu copia: `python3 scripts/check_harness_integrity.py --root <ruta>` (necesita `pyyaml`).
+
+Montaje original del autor (referencia): el repo vivía en `~/SyV/syv-harness/` y la raíz `~/SyV/.claude/{skills,agents,commands}` eran symlinks de carpeta a `../syv-harness/*`; trabajaba siempre desde `~/SyV/`.
 
 ## Doctrina de orquestación (Agent Teams)
 
@@ -72,11 +92,8 @@ Código de sub-repos sin dueño específico usa el velocity loop genérico
 (`orch-planner`/`orch-builder`), auditado por `syv-juez-de-codigo`. Detalle de
 la mecánica de despacho en `commands/syv-orchestrator.md`.
 
-## Estado
+## Gate de integridad / Integrity gate
 
-- **Etapa 1 — consolidar:** ✅ skills + agents + commands en este repo.
-- **Etapa 2 — montar en la raíz:** ✅ symlinks `.claude/{skills,agents,commands}` → `../syv-harness/*`.
-- **Etapa 3 — quitar de los sub-repos:** ✅ submódulos `.agents/harness` y `.claude/skills` eliminados (commits locales).
-- **Etapa 4 — mejora continua de agentes:** pendiente.
+`python3 scripts/check_harness_integrity.py [--root PATH] [--selftest]` verifica: `name == dirname` y YAML válido con `name`+`description` en cada skill, `description` < 1024 caracteres, referencias `scripts/` y `references/` existentes, sincronía `MANIFEST.md` ↔ `skills/`, y que los agentes tengan YAML válido y un `model` permitido. Sale con 0 si todo está bien.
 
-Ver `MANIFEST.md` para el detalle de orígenes.
+Ver `MANIFEST.md` para el origen de cada artefacto y `CHANGELOG.md` para la historia.
