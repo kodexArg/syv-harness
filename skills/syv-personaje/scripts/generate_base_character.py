@@ -9,10 +9,12 @@ import sys
 import json
 import random
 import secrets
+import os
 from pathlib import Path
 
-API_SRC = Path("/home/kodex/SyV/syv-pj-api/src")
-RESOURCES = Path("/home/kodex/SyV/syv-pj/vendor/syv-pj/resources")
+SYV_ROOT = Path(os.environ.get("SYV_ROOT", Path.home() / "SyV"))
+API_SRC = SYV_ROOT / "syv-pj-api" / "src"
+RESOURCES = SYV_ROOT / "syv-pj" / "vendor" / "syv-pj" / "resources"
 sys.path.insert(0, str(API_SRC))
 
 def try_official_pipeline(faccion=None, rango=None, semilla=None):

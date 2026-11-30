@@ -50,7 +50,7 @@ en **engram**.
 3. **Volcá los aprendizajes.**
 
    - **Memoria del proyecto** — refiná el canon de estilo en
-     `/home/kodex/.claude/projects/-home-kodex-Dev-SyV-syv-docs/memory/kodex-style-canon.md`
+     `~/.claude/projects/<slug-del-proyecto-syv-docs>/memory/kodex-style-canon.md`
      (tipo `feedback`). Agregá/afiná reglas bajo las tres secciones; no dupliques
      una regla ya presente, fusionala. Mantené el puntero en `MEMORY.md`.
    - **engram** — `mem_save` una observación por aprendizaje distinto y de peso

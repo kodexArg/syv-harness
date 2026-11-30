@@ -167,7 +167,7 @@ Estructura recomendada:
 Abre en navegador:
 
 Usa chrome-devtools:
-- new_page con url `file:///home/kodex/Documents/SyV-Personajes/.../card.html`
+- new_page con url `file://$HOME/Documents/SyV-Personajes/.../card.html`
 - O simplemente indica el path al usuario.
 
 Toma captura de la card si querés registro visual.

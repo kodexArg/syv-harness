@@ -61,9 +61,10 @@ Telegram.
 **Envío a Telegram** — `@KdxHQBot` (reportes) o `@KdxTuringBot` (logs), vía
 `kdx-send-to-telegram`:
 ```bash
-TOKEN=$(sudo grep -oP '^KDXHQ_BOT_TOKEN=\K.*' /root/.config/kdxhq-bot/.env)
+TOKEN=...   # token del bot, leído de un archivo de entorno fuera del repo; nunca se commitea
+CHAT_ID=... # id del chat destino
 API="https://api.telegram.org/bot${TOKEN}"
-curl -s -F chat_id=780726530 -F caption="Descripción de la imagen generada" \
+curl -s -F chat_id="$CHAT_ID" -F caption="Descripción de la imagen generada" \
   -F photo=@<ruta_al_archivo> "$API/sendPhoto"
 ```
 Verificar que la respuesta traiga `ok: true`.

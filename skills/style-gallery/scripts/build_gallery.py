@@ -30,7 +30,7 @@ _DEFAULTS = {
     "width": 832,
     "height": 1344,
     "comfyui_host": "http://127.0.0.1:8188",
-    "comfyui_output_dir": "/home/kodex/ComfyUI/output",
+    "comfyui_output_dir": str(Path.home() / "ComfyUI" / "output"),
     "poll_interval": 2,
     "timeout": 300,
 }
@@ -277,7 +277,7 @@ def main() -> None:
     title = spec.get("title", "SyV · style gallery")
     subject = spec.get("subject", "")
     negative = spec.get("negative", "score_6, score_5, score_4")
-    output_dir = Path(spec.get("output_dir", "/tmp/style_gallery")).resolve()
+    output_dir = Path(spec.get("output_dir", "/tmp/style_gallery")).expanduser().resolve()
     options = spec["options"]
 
     output_dir.mkdir(parents=True, exist_ok=True)

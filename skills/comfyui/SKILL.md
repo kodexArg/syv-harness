@@ -16,7 +16,7 @@ ComfyUI** y su integración **comfyui-mcp** **desde cualquier working
 directory**, sin asumir rutas fijas.
 
 **Reglas centrales**
-- **Siempre detectá primero.** Nunca hardcodees rutas como `/home/kodex/ComfyUI`.
+- **Siempre detectá primero.** Nunca hardcodees rutas como `~/ComfyUI`.
 - **El chequeo de salud del MCP es OBLIGATORIO** antes de invocar cualquier
   tool MCP de comfyui vía `search_tool` / `use_tool`.
 - Preferí los tools MCP cuando estén conectados. Si no, caé a la API HTTP

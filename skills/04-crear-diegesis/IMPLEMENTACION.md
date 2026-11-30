@@ -6,7 +6,7 @@ Para habilitar `/crear-diegesis` en Claude Code, el skill debe registrarse en la
 
 ### Ubicación del Descriptor
 ```
-/home/kodex/Dev/syv/src/content/docs/_skills/04-crear-diegesis/SKILL.md
+<repo>/syv/src/content/docs/_skills/04-crear-diegesis/SKILL.md
 ```
 
 ### Metadatos Requeridos (YAML Frontmatter)
@@ -139,7 +139,7 @@ updated: "[timestamp]"
 ## Estructura de Directorios
 
 ```
-/home/kodex/Dev/syv/src/content/docs/
+<repo>/syv/src/content/docs/
 ├── _skills/
 │   └── 04-crear-diegesis/
 │       ├── SKILL.md              ← Definición principal
@@ -172,7 +172,7 @@ claude code /crear-diegesis --type "cuento-corto" --year 2165 "Tu contexto"
 ### Flujo Interactivo (Recomendado)
 ```bash
 # 1. Abre el proyecto SyV
-cd /home/kodex/Dev/syv
+cd <repo>/syv
 
 # 2. Invoca Claude Code
 claude code
